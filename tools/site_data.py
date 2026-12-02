@@ -17,13 +17,15 @@ index/datasets.json 是網站列出資料集用的目錄（格式見 tools/schem
   families.json  silver：spec 版本與四個簽核 hash、簽核紀錄、法源（含 AI 審閱意見）、公式、適用範圍、分支、golden 與官方出處狀態；
                  gold：public 題集與 manifest 的位置與 hash
   results.json   eval：照抄 index/<release>/index.json 的分數（不重算），每個 run 附 log 路徑與 sha256（與 log 實檔核對；
-                 repo 裡沒有原始 log 時——公開版不帶——改與逐題得分表 eval/scores/<release>/runs.json 記的 sha256 核對）
-  manifest.json  schema 版本、上面四個檔的 sha256、讀過的每個來源檔的 sha256（沒有原始 log 時，log 那幾筆是得分表記的值，
-                 與有 log 時相同，所以兩種情況產生同樣的 bytes）
+                 repo 裡沒有原始 log 時——公開版不帶——改與逐題得分表 eval/scores/<release>/runs.json 記的 sha256 核對），
+                 以及受測時間 evaluated_at（0.3.0 起；取自得分表同一個 log_file 的 created，原樣照抄；
+                 私有題集的 run 與得分表沒有的 run 是 null）
+  manifest.json  schema 版本、上面四個檔的 sha256、讀過的每個來源檔的 sha256（得分表也在內，它決定 evaluated_at；
+                 沒有原始 log 時，log 那幾筆是得分表記的值，與有 log 時相同，所以兩種情況產生同樣的 bytes）
 格式見 tools/schemas/site_data.schema.json；寫出前先驗證。
 
 不讀 gold/releases/*/private/，也不含 salt 以外的私有資訊：public manifest 的 salt 是公開值；
-私有題集封存後只放它 manifest 的 hash，目前 private_set 一律為 null。
+私有題集只讀它封存的 manifest（gold/releases/<release>/sealed/）：hash、題數、與 public 的重疊；沒封存的是 null。
 bundle 不含產生時間：同樣的輸入產生同樣的 bytes，--check 與 make reproduce 才能比對。index.json 每次 aggregate 都會變，
 所以重跑 aggregate 後要重跑本工具（tests/test_site_data.py 會擋住忘了重跑的提交）。
 """
@@ -47,7 +49,7 @@ import dataset_registry  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
-SCHEMA_VERSION = "0.2.0"   # 0.2.0：laws／sources 依 release 的 lineage 輸出、新增 sources.json。0.1.0：第一版
+SCHEMA_VERSION = "0.3.0"   # 0.3.0：results 的每個 run 加 evaluated_at。0.2.0：laws／sources 依 release 的 lineage 輸出、新增 sources.json。0.1.0：第一版
 SCHEMA = Path(__file__).resolve().parent / "schemas" / "site_data.schema.json"
 CATALOG_SCHEMA = Path(__file__).resolve().parent / "schemas" / "datasets_catalog.schema.json"
 CATALOG_SCHEMA_VERSION = dataset_registry.CATALOG_SCHEMA_VERSION
@@ -245,6 +247,18 @@ def _public_set(src: Sources, release: str, fid: str, hashes: dict):
             "lineage": man["lineage"]}
 
 
+def _private_set(src: Sources, release: str, fid: str, public_set: dict | None):
+    """封存的 private 題集：只有 sealed manifest 的 hash 與摘要，不讀 private/ 底下的題目。"""
+    rel = f"gold/releases/{release}/sealed/{fid}.manifest.json"
+    if not (src.root / rel).exists():
+        return None
+    man = src.json(rel)
+    return {"manifest_path": rel, "manifest_sha256": src.seen[rel],
+            **{k: man[k] for k in ("items_sha256", "n", "as_of", "generator_version", "public_manifest_sha256",
+                                   "public_overlap", "public_collisions_dropped")},
+            "matches_public_set": bool(public_set) and man["public_manifest_sha256"] == public_set["manifest_sha256"]}
+
+
 # spec 的每個頂層欄位不是匯出就是刻意不匯出（tests/test_site_data.py 會擋住新欄位被默默丟掉）。
 # 匯出的欄位整個照抄（日期轉 ISO 字串）：網站要能畫出和規則卡一樣的內容，包括公式的 mathml、法源的 verify: pending。
 SPEC_EXPORTED = {  # spec 欄位 → bundle 欄位
@@ -258,6 +272,8 @@ SPEC_OMITTED = {
     "id": "已是 family 條目的 id",
     "implementation": "rule.py／rule.js 的檔名；rule 的內容以 hashes.rule_sha256 代表",
     "bronze_sources": "非法規來源以題集 lineage 為準，列在 sources.json",
+    "boundary_values_label": "規則卡上 boundary_values 的標題文字，不是資料",
+    "default_n_per_split": "實際題數以 public_set（manifest 的 n）為準",
 }
 
 
@@ -289,7 +305,7 @@ def families(src: Sources, release: str, family_ids: list[str]) -> dict:
         entry["changelog"] = entry["changelog"] or []
         entry["golden_status_counts"] = dict(sorted(Counter(g.get("status") for g in entry["golden"]).items()))
         entry["public_set"] = _public_set(src, release, fid, hashes)
-        entry["private_set"] = None                              # 私有題集封存後只放它 manifest 的 hash
+        entry["private_set"] = _private_set(src, release, fid, entry["public_set"])   # 只放封存 manifest 的 hash 與摘要
         out.append(entry)
     return {"families": out}
 
@@ -300,17 +316,18 @@ RUN_FIELDS = ("n", "expected_n", "correct", "n_scored", "correct_scored", "accur
               "control_pass", "complete", "tier", "answer_mode", "by_branch", "log_file", "log_sha256", "run_id", "model", "fake")
 
 
-def _table_log_hashes(root: Path, release: str) -> dict[str, str]:
-    """逐題得分表（eval/score_table.py）記的 log 檔名 → sha256；沒有得分表時是空的。"""
-    p = root / "eval" / "scores" / release / "runs.json"
-    if not p.exists():
+def _table_runs(src: Sources, release: str) -> dict[str, dict]:
+    """逐題得分表（eval/score_table.py）記的 log 檔名 → {log_sha256, created}；沒有得分表時是空的。
+    讀到時經 Sources.json()：表決定 bundle 的內容（沒有原始 log 時的 sha256、每個 run 的 evaluated_at），所以記進 manifest 的 sources。"""
+    rel = f"eval/scores/{release}/runs.json"
+    if not (src.root / rel).exists():
         return {}
-    return {r["log_file"]: r["log_sha256"] for r in json.loads(p.read_text(encoding="utf-8"))["runs"]}
+    return {r["log_file"]: {"log_sha256": r["log_sha256"], "created": r["created"]} for r in src.json(rel)["runs"]}
 
 
 def results(src: Sources, release: str, ix: dict) -> dict:
     targets = []
-    table = None      # 沒有原始 log 時才讀
+    table = _table_runs(src, release)     # 受測時間（evaluated_at）一律取自這張表，因為公開版沒有原始 log：兩邊的 bundle 才會逐 byte 相同
     for name in sorted(ix["targets"]):
         t = ix["targets"][name]
         parts = name.split("@")
@@ -327,15 +344,15 @@ def results(src: Sources, release: str, ix: dict) -> dict:
                 elif log_path:
                     # 公開版不帶原始 log：sha256 取自逐題得分表，同樣要等於 index 記的值。manifest 的 sources 照記這個值，
                     # 所以有沒有原始 log，bundle 都是同樣的 bytes
-                    table = _table_log_hashes(src.root, release) if table is None else table
                     if r["log_file"] not in table:
                         raise ValueError(f"{name} {fam}：index 記的 log 不存在：{log_path}，"
                                          f"逐題得分表 eval/scores/{release}/runs.json 也沒有這份紀錄")
-                    if table[r["log_file"]] != r["log_sha256"]:
+                    if table[r["log_file"]]["log_sha256"] != r["log_sha256"]:
                         raise ValueError(f"{name} {fam}：得分表記的 {r['log_file']} sha256 與 index.json 的 log_sha256 不符")
                     src.seen[log_path] = r["log_sha256"]
                 mm = r.get("spec_mismatch")
                 runs.append({"family": fam, **{k: r.get(k) for k in RUN_FIELDS}, "log_path": log_path, "log_withheld": withheld,
+                             "evaluated_at": None if withheld else (table.get(r["log_file"]) or {}).get("created"),
                              "stale": mm is not None, "stale_fields": (mm or {}).get("differs", [])})
             splits[split] = {k: s.get(k) for k in ("score", "status", "reason", "control_pass", "n_control", "family_scores")} | {"runs": runs}
         targets.append({"target": name, "model": parts[0], "quantization": parts[1] if len(parts) > 1 else None,

@@ -81,6 +81,7 @@ def test_bronze_layer_has_source_mirror_commit_fetch_time_and_hash(built):
 
 
 def test_family_entries_carry_version_hashes_sign_off_rules_and_golden_status(built):
+    import hashlib
     import family_reviews as fr
     fams = {f["id"]: f for f in built["families.json"]["families"]}
     assert set(fams) == {"overtime_pay", "annual_leave_days"}
@@ -95,7 +96,16 @@ def test_family_entries_carry_version_hashes_sign_off_rules_and_golden_status(bu
         pub = f["public_set"]
         assert pub["path"] == f"gold/releases/{RELEASE}/public/{fid}.jsonl" and len(pub["sha256"]) == 64
         assert pub["matches_current_files"] is True                   # 題集的四個 hash = 目前的 family 檔
-        assert f["private_set"] is None                                # 私有題集還沒封存
+        sealed = ROOT / f"gold/releases/{RELEASE}/sealed/{fid}.manifest.json"
+        prv = f["private_set"]
+        if not sealed.exists():
+            assert prv is None                                         # 私有題集還沒封存
+        else:                                                          # 只放封存 manifest 的 hash 與摘要
+            sm = json.loads(sealed.read_text())
+            assert prv["manifest_sha256"] == hashlib.sha256(sealed.read_bytes()).hexdigest()
+            assert prv["items_sha256"] == sm["items_sha256"] and prv["n"] == pub["n"]
+            assert prv["public_manifest_sha256"] == pub["manifest_sha256"] and prv["matches_public_set"] is True
+            assert prv["public_overlap"] == {"params": 0, "prompts": 0}
     ot = fams["overtime_pay"]
     assert all(isinstance(e, dict) and e["reason"] for e in ot["scope"]["excludes"])
     assert {b["id"]: b["ai_review"]["verdict"] for b in ot["legal_basis"]}["MOL-RESTDAY-9H"] == "warn"
@@ -284,6 +294,7 @@ def test_private_split_logs_are_never_opened_and_their_path_is_withheld(tmp_path
     assert runs and all(r["log_path"] is None and r["log_withheld"] and r["log_sha256"] == "ab" * 32 for r in runs)
     m = json.loads((repo / "out/manifest.json").read_text(encoding="utf-8"))
     assert not any("private" in s for s in m["sources"])
+    assert all(r["evaluated_at"] is None for r in runs)
 
 
 def test_unquoted_yaml_dates_become_iso_strings(tmp_path):
@@ -311,6 +322,54 @@ def test_an_inventory_without_triage_is_an_error_not_silently_null(tmp_path):
 def test_manifest_sources_include_the_public_logs_that_were_hashed(built):
     runs = [r for t in built["results.json"]["targets"] for s in t["splits"].values() for r in s["runs"] if r["log_path"]]
     assert {r["log_path"] for r in runs} <= set(built["manifest.json"]["sources"])
+
+
+# ---- 每個 run 的受測時間（evaluated_at）：取自逐題得分表，這樣有沒有原始紀錄，bundle 都是同樣的 bytes
+
+def test_every_public_run_carries_the_time_its_log_was_created(built):
+    from datetime import datetime
+    table = {r["log_file"]: r["created"]
+             for r in json.loads((ROOT / f"eval/scores/{RELEASE}/runs.json").read_text(encoding="utf-8"))["runs"]}
+    runs = [r for t in built["results.json"]["targets"] for r in t["splits"]["public"]["runs"]]
+    assert runs
+    for r in runs:
+        assert r["evaluated_at"] == table[r["log_file"]]
+        assert datetime.fromisoformat(r["evaluated_at"]).tzinfo is not None
+
+
+def test_the_score_table_is_recorded_as_a_source(built):
+    assert f"eval/scores/{RELEASE}/runs.json" in built["manifest.json"]["sources"]
+
+
+def test_the_bundle_schema_version_is_0_3_0(built):
+    assert built["manifest.json"]["schema_version"] == "0.3.0"
+
+
+def test_a_private_run_has_no_time_even_when_the_score_table_lists_the_same_log_file(tmp_path):
+    """log_withheld 的 run 不查得分表：就算私有題集的 log_file 與得分表裡的某筆同名，evaluated_at 也是 null。"""
+    repo = _repo_copy(tmp_path)
+    ij = repo / f"index/{RELEASE}/index.json"
+    ix = json.loads(ij.read_text(encoding="utf-8"))
+    splits = ix["targets"]["fake-oracle@none@none@direct"]["splits"]
+    splits["private"] = json.loads(json.dumps(splits["public"]))       # log_file 與 public 的相同，得分表查得到
+    ij.write_text(json.dumps(ix, ensure_ascii=False, indent=1), encoding="utf-8")
+    sd.build(repo, RELEASE, repo / "out")
+    res = json.loads((repo / "out/results.json").read_text(encoding="utf-8"))
+    out = {t["target"]: t for t in res["targets"]}["fake-oracle@none@none@direct"]["splits"]
+    assert out["private"]["runs"] and all(r["log_withheld"] and r["evaluated_at"] is None for r in out["private"]["runs"])
+    assert out["public"]["runs"] and all(r["evaluated_at"] for r in out["public"]["runs"])
+
+
+@pytest.mark.skipif(not HAS_LOGS, reason="公開版不帶原始評測紀錄，得分表是唯一的來源；兩邊都沒有時的行為見 test_a_log_that_is_neither_in_the_repo_nor_in_the_score_table_is_refused")
+def test_a_run_the_score_table_does_not_list_has_a_null_time(tmp_path):
+    repo = _repo_copy(tmp_path)
+    shutil.rmtree(repo / "eval/scores")
+    sd.build(repo, RELEASE, repo / "out")
+    res = json.loads((repo / "out/results.json").read_text(encoding="utf-8"))
+    runs = [r for t in res["targets"] for s in t["splits"].values() for r in s["runs"]]
+    assert runs and all(r["evaluated_at"] is None for r in runs)
+    m = json.loads((repo / "out/manifest.json").read_text(encoding="utf-8"))
+    assert not any(s.startswith("eval/scores/") for s in m["sources"])
 
 
 # ---- 依 release 的 lineage 輸出來源

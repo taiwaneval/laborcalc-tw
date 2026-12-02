@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://taiwaneval.org/schemas/site-data/0.2.0",
+ "$id": "https://taiwaneval.org/schemas/site-data/0.3.0",
  "title": "TaiwanEval site-data bundle",
- "description": "index/<release>/site-data/ 的格式；由 tools/site_data.py 產生並在寫出前驗證。改格式要升 tools/site_data.py 的 SCHEMA_VERSION。照抄 spec 的條目（法源、公式、分支、golden）核心欄位必填、其餘原樣保留；private split 的 run 不附 log_path（log_withheld）。0.2.0：laws 與 sources 只列該 release 題目 lineage 用到的 bronze 快照；新增 sources.json（非法規來源），laws.json 格式不變。",
+ "description": "index/<release>/site-data/ 的格式；由 tools/site_data.py 產生並在寫出前驗證。改格式要升 tools/site_data.py 的 SCHEMA_VERSION。照抄 spec 的條目（法源、公式、分支、golden）核心欄位必填、其餘原樣保留；private split 的 run 不附 log_path（log_withheld）。0.2.0：laws 與 sources 只列該 release 題目 lineage 用到的 bronze 快照；新增 sources.json（非法規來源），laws.json 格式不變。0.3.0：results 的每個 run 加 evaluated_at（受測時間，取自逐題得分表同一個 log_file 的 created；私有題集的 run 與得分表沒有的 run 是 null）。",
  "$defs": {
   "manifest": {
    "type": "object",
@@ -1158,6 +1158,12 @@
              },
              "log_withheld": {
               "type": "boolean"
+             },
+             "evaluated_at": {
+              "type": [
+               "string",
+               "null"
+              ]
              }
             },
             "required": [
@@ -1169,6 +1175,7 @@
              "correct",
              "correct_control",
              "correct_scored",
+             "evaluated_at",
              "expected_n",
              "fake",
              "family",

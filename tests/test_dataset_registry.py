@@ -32,20 +32,26 @@ def two_datasets() -> dict:
 
 
 # ---- 已提交的登錄檔
-def test_committed_registry_has_laborcalc_with_2026Q4_and_its_families():
+def test_committed_registry_has_its_datasets_releases_and_families():
     reg = dr.load()
-    ds = reg.get("laborcalc")
+    ids = {d.id for d in reg.datasets}
+    assert ids & {"laborcalc", "admincalc"}
+    if "laborcalc" in ids:   # AdminCalc-TW 的公開 repo 沒有 LaborCalc-TW
+        _check_laborcalc(reg.get("laborcalc"))
+    if "admincalc" not in ids:   # LaborCalc-TW 的公開 repo 只有一個資料集
+        return
+    adm = reg.get("admincalc")
+    assert (adm.name, set(adm.families), adm.releases) == ("AdminCalc-TW", {"ban_checksum", "minguo_year"}, ("admincalc-2026Q4",))
+    assert (adm.github, adm.huggingface) == ("taiwaneval/admincalc-tw", "taiwaneval/AdminCalc-TW")
+
+
+def _check_laborcalc(ds):
     assert ds.name == "LaborCalc-TW"
     # 公開匯出的登錄檔只列已出貨的 family（2026Q4 是 v1 兩個）；私有 repo 另有資遣費與預告期兩個
     assert {"overtime_pay", "annual_leave_days"} <= set(ds.families) <= {
         "overtime_pay", "annual_leave_days", "severance_pay", "termination_notice_period"}
     assert "2026Q4" in ds.releases and "2026Q4" in ds.legacy_releases
     assert (ds.github, ds.huggingface) == ("taiwaneval/laborcalc-tw", "taiwaneval/LaborCalc-TW")
-    if "admincalc" not in {d.id for d in reg.datasets}:   # LaborCalc-TW 的公開 repo 只有一個資料集
-        return
-    adm = reg.get("admincalc")
-    assert (adm.name, set(adm.families), adm.releases) == ("AdminCalc-TW", {"ban_checksum", "minguo_year"}, ())
-    assert (adm.github, adm.huggingface) == ("taiwaneval/admincalc-tw", "taiwaneval/AdminCalc-TW")
 
 
 def test_every_registered_family_exists_and_every_family_dir_is_registered():

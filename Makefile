@@ -11,6 +11,7 @@ ANSWER_MODE ?= direct
 THINKING    ?= disable
 # cot 要給推理空間；direct 留空即用 provider 預設
 MAX_TOKENS  ?= $(if $(filter cot,$(ANSWER_MODE)),1024,)
+# 留空（TEMPERATURE=）就不帶 --temperature，用 provider 的預設；既有 @max 紀錄都沒有帶（Calvin 2026-11-24）
 TEMPERATURE ?= 0
 MAX_CONN    ?= 1
 INSPECT     ?= inspect
@@ -29,7 +30,7 @@ eval:
 	$(INSPECT) eval eval/tasks/rules_registry.py@rules_registry \
 	  -T release=$(RELEASE) -T split=public -T family=$(FAMILY) -T evaluation_target=$(TARGET) \
 	  -T answer_mode=$(ANSWER_MODE) -T thinking=$(THINKING) \
-	  --model $(MODEL) --temperature $(TEMPERATURE) --max-connections $(MAX_CONN) \
+	  --model $(MODEL) $(if $(TEMPERATURE),--temperature $(TEMPERATURE),) --max-connections $(MAX_CONN) \
 	  $(if $(MAX_TOKENS),--max-tokens $(MAX_TOKENS),) --log-dir eval/logs/$(RELEASE)
 
 # 逐題得分表 eval/scores/<release>/：由 eval/logs 的原始紀錄產生（沒有作答原文）。新增或更換紀錄後先跑這個，再跑 aggregate

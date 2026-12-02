@@ -19,7 +19,14 @@ gate、寫檔。每題 RNG 消耗順序固定：sampler.sample() → 模板 → 
   python3 gold/generate.py overtime_pay --release 2026Q4 --split public --n 200 --as-of 2026-10-08   # 重生既有 release 時沿用原 as_of
   python3 gold/generate.py overtime_pay --release 2026Q4 --n 200 --as-of 2026-10-08 --out-dir /tmp/x --pin-generator-version 0.5.0
                                                      # 已出貨的 release 以它 manifest 記的版本重生比對
-  TAIWANEVAL_PRIVATE_SALT=... python3 gold/generate.py overtime_pay --release 2026Q4 --split private --n 200
+  TAIWANEVAL_PRIVATE_SALT=... python3 gold/generate.py overtime_pay --release 2026Q4 --split private --n 200 \
+      --seal-dir gold/releases/2026Q4/sealed          # private：題目寫進 private/（不進 repo），manifest 副本寫進 sealed/（進 repo）
+
+private split：
+  - 要有同 release 的 public 題集；family 四個簽核 hash 要和 public manifest 相同，as_of 沿用 public 的，兩邊分數才能比。
+  - 參數排除 public 出過的每一組（重抽）；仍撞到 public 的參數或題目文字就失敗，不寫檔。
+  - manifest 記題目檔的 items_sha256、public manifest 的 sha256 與 public_overlap，不含 salt 與題目；
+    封存時把這份 manifest 原樣放進 sealed/ 提交，公開 salt 後任何人都能重生比對（tools/verify_private.py）。
 """
 from __future__ import annotations
 
@@ -43,7 +50,7 @@ from paths import bronze_dir, family_dir, inventory_dir, INVENTORY, RELEASES  # 
 from family_reviews import HASH_FIELDS, family_hashes, status_for  # noqa: E402
 import fetch_source  # noqa: E402  — bronze 快照的共用判讀（source_type、check_snapshot）
 
-GENERATOR_VERSION = "0.6.0"   # 0.6.0：lineage 讀 spec 的 bronze_sources，寫入非法規來源（lineage.sources）與只收快照、沒有 inventory 的法規（併入 lineage.laws）的 bronze sha256；沒有 bronze_sources 的 family 只有本欄位改變，題目不變。已出貨的 release 以 manifest 記的版本重生比對（--pin-generator-version；Calvin 2026-11-13 裁定）。0.5.0：參數去重、骨架近似重複重抽、配對題 pair_id、模板在分支內平均、manifest 加 diversity。0.4.0：題目的 rate_table 改名 minimum_wage（最低工資法）。0.3.0：lineage 加 templates_sha256、sampler_sha256，題幹不變。0.2.0：抽樣與渲染搬進各 family 的 sampler.py
+GENERATOR_VERSION = "0.7.0"   # 0.7.0：private split 排除同 release public 的參數、manifest 加 items_sha256／public_manifest_sha256／public_overlap、--seal-dir；public 題目不變。0.6.0：lineage 讀 spec 的 bronze_sources，寫入非法規來源（lineage.sources）與只收快照、沒有 inventory 的法規（併入 lineage.laws）的 bronze sha256；沒有 bronze_sources 的 family 只有本欄位改變，題目不變。已出貨的 release 以 manifest 記的版本重生比對（--pin-generator-version；Calvin 2026-11-13 裁定）。0.5.0：參數去重、骨架近似重複重抽、配對題 pair_id、模板在分支內平均、manifest 加 diversity。0.4.0：題目的 rate_table 改名 minimum_wage（最低工資法）。0.3.0：lineage 加 templates_sha256、sampler_sha256，題幹不變。0.2.0：抽樣與渲染搬進各 family 的 sampler.py
 PUBLIC_SALT = "taiwaneval-public-2026"
 DEFAULT_ANSWER = {"type": "integer_twd", "tolerance": 0}   # spec 沒有 answer 區塊時（overtime_pay 0.1.x）
 
@@ -109,7 +116,7 @@ def lineage_for(fid: str, spec: dict | None = None) -> dict:
     """family → 引用的法規 → bronze hash、triage 版本；spec 有 bronze_sources 時，只收快照的法規併入 laws（依 pcode 排序），
     非法規來源另放 sources。沒有 bronze_sources 的 family 輸出與 0.5.0 相同：既有題集的 lineage 一個字都不變。"""
     out = {"laws": {}}
-    for pcode_dir in sorted(p for p in INVENTORY.iterdir() if p.is_dir()):
+    for pcode_dir in sorted(p for p in INVENTORY.iterdir() if p.is_dir()) if INVENTORY.is_dir() else []:   # 只有非法規來源的公開版沒有 inventory
         fam_map = pcode_dir / "families.yaml"
         if not fam_map.exists():
             continue
@@ -156,6 +163,7 @@ def render(tpl: dict, rng: random.Random, planned: dict, params: dict, sampler,
 # --------------------------------------------------------------------------- diversity
 MAX_TEMPLATE_SHARE = 0.15     # 單一模板占全部題目的上限（manifest diversity 與測試把關）
 MAX_PARAM_RETRIES = 50        # 參數與已出過的題重複時，換 seed 重抽的次數上限
+PRIVATE_MAX_OVERSAMPLE = 8    # private 最多規劃 n 的幾倍候選題，從中挑不撞 public 的
 MAX_SKELETON_RETRIES = 12     # 同分支骨架已用過時，重新渲染的次數上限
 MAX_SKELETON_REUSE = 2        # 同分支同一骨架最多出現幾次（數字遮掉後句型可選的組合有限，完全不重用做不到）
 _NUM = re.compile(r"[0-9０-９零〇一二兩三四五六七八九十百千萬][0-9０-９零〇一二兩三四五六七八九十百千萬,.]*")
@@ -221,8 +229,59 @@ def same_version_different_questions(out_dir: Path, fid: str, manifest: dict, it
 
 
 # --------------------------------------------------------------------------- main
+def load_public(public_dir: Path, fid: str) -> tuple[dict, bytes, list[dict]]:
+    """private 對照用的 public 題集：(manifest, manifest bytes, 題目)。缺檔就失敗。"""
+    mf, jf = public_dir / f"{fid}.manifest.json", public_dir / f"{fid}.jsonl"
+    if not (mf.exists() and jf.exists()):
+        raise SystemExit(f"private split 需要同 release 的 public 題集（{mf} 與 {jf}）：先產生 public。未寫入任何檔案。")
+    raw = mf.read_bytes()
+    return json.loads(raw), raw, [json.loads(l) for l in jf.read_text().splitlines() if l.strip()]
+
+
+def sample_params(sampler, p: dict, salt: str, release: str, fid: str, idx: int, seen: set[str]):
+    """抽一題的參數；和 seen 重複就換 seed 重抽。回傳 (seed, rng, params, key, 是否仍重複)。"""
+    for attempt in range(MAX_PARAM_RETRIES + 1):
+        seed = derive_seed(salt if attempt == 0 else f"{salt}#retry{attempt}", release, fid, idx)
+        rng = random.Random(seed)
+        params = sampler.sample(rng, p)
+        key = json.dumps(params, sort_keys=True)
+        if key not in seen:
+            return seed, rng, params, key, False
+    return seed, rng, params, key, True
+
+
+def private_plan(spec: dict, sampler, n: int, salt: str, release: str, fid: str, pub_params: set[str]):
+    """private 的題目規劃：每個分支的題數和 plan(n) 相同，但只收參數不撞 public（也不撞彼此）的候選題。
+
+    有些 family 的參數在 plan() 就決定了（民國年換算的年份、錨點年份每個 split 都問），重抽 seed 避不開；
+    所以規劃 n、2n、3n…… 題候選，依序收下不撞的，直到每個分支湊滿（Calvin 2026-11-29：private 不留和 public 相同的錨點題）。
+    回傳 (plan, 每題的 (seed, rng, params), 捨棄的候選題數)。"""
+    quota = Counter(p["branch"] for p in sampler.plan(spec, n, random.Random(derive_seed(salt, release, fid, -1))))
+    for mult in range(1, PRIVATE_MAX_OVERSAMPLE + 1):
+        try:
+            full = sampler.plan(spec, n * mult, random.Random(derive_seed(salt, release, fid, -1)))
+        except ValueError:                     # 候選題數超過 family 的參數空間（例如每種題型的年份數）
+            break
+        seen, take, plan, drawn, dropped = set(pub_params), Counter(), [], [], 0
+        for j, p in enumerate(full):
+            if take[p["branch"]] >= quota[p["branch"]]:
+                continue
+            seed, rng, params, key, clash = sample_params(sampler, p, salt, release, fid, j, seen)
+            if clash:
+                dropped += 1
+                continue
+            seen.add(key)
+            take[p["branch"]] += 1
+            plan.append(p)
+            drawn.append((seed, rng, params))
+        if take == quota:
+            return plan, drawn, dropped
+    raise SystemExit(f"{fid}：規劃 {PRIVATE_MAX_OVERSAMPLE} 倍候選題仍湊不滿不撞 public 的 private 題集"
+                     f"（各分支要 {dict(quota)}），參數空間可能太小。未寫入任何檔案。")
+
+
 def generate(fid: str, release: str, split: str, n: int, out_dir: Path | None = None, as_of: str | None = None,
-             pin_generator_version: str | None = None) -> None:
+             pin_generator_version: str | None = None, public_dir: Path | None = None, seal_dir: Path | None = None) -> None:
     """pin_generator_version：以這個版本標籤取代 GENERATOR_VERSION，只供重生比對。
     已出貨的 release 釘住自己的產生器版本：用它 manifest 記的版本重生，其餘內容要與已提交的逐 byte 相同，
     證明現行程式產生的題目和已出貨的一樣。只能寫到 --out-dir 指定的暫存目錄，不能寫進 gold/releases/。"""
@@ -241,10 +300,27 @@ def generate(fid: str, release: str, split: str, n: int, out_dir: Path | None = 
     lineage = lineage_for(fid, spec)
     answer = spec.get("answer", DEFAULT_ANSWER)
     rt = spec.get("rate_tables", {}).get("minimum_wage")
+    pub_params: set[str] = set()
+    pub_prompts: set[str] = set()
+    if split == "private":
+        pub_m, pub_raw, pub_items = load_public(Path(public_dir) if public_dir else RELEASES / release / "public", fid)
+        moved = [k for k in ("family_version", *HASH_FIELDS) if pub_m.get(k) != (spec["version"] if k == "family_version" else hashes[k])]
+        if moved:
+            raise SystemExit(f"{fid}：{', '.join(moved)} 和 public 題集的 manifest 不同，family 在 public 出題後改過；"
+                             "private 要用同一版 family 產生（在 release tag 上產）。未寫入任何檔案。")
+        if as_of and as_of != pub_m["as_of"]:
+            raise SystemExit(f"{fid}：private 的 as_of 要和 public 相同（{pub_m['as_of']}），收到 {as_of}。未寫入任何檔案。")
+        as_of = pub_m["as_of"]
+        pub_params = {json.dumps(it["params"], sort_keys=True) for it in pub_items}
+        pub_prompts = {it["prompt"] for it in pub_items}
     as_of = as_of or date.today().isoformat()
 
-    master = random.Random(derive_seed(salt, release, fid, -1))
-    plan = sampler.plan(spec, n, master)
+    drawn = None
+    if split == "private":
+        plan, drawn, public_dropped = private_plan(spec, sampler, n, salt, release, fid, pub_params)
+    else:
+        master = random.Random(derive_seed(salt, release, fid, -1))
+        plan = sampler.plan(spec, n, master)
 
     out_dir = Path(out_dir) if out_dir else RELEASES / release / split
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -262,6 +338,9 @@ def generate(fid: str, release: str, split: str, n: int, out_dir: Path | None = 
     for idx, p in enumerate(plan):
         if idx in partner_of:
             continue
+        if drawn is not None:                   # private：private_plan 已抽好、避開 public 與彼此
+            sampled[idx] = drawn[idx]
+            continue
         for attempt in range(MAX_PARAM_RETRIES + 1):
             seed = derive_seed(salt if attempt == 0 else f"{salt}#retry{attempt}", release, fid, idx)
             rng = random.Random(seed)
@@ -274,7 +353,7 @@ def generate(fid: str, release: str, split: str, n: int, out_dir: Path | None = 
         seen_params.add(key)
         sampled[idx] = (seed, rng, params)
     for idx, a in partner_of.items():
-        seed = derive_seed(salt, release, fid, idx)
+        seed = drawn[idx][0] if drawn is not None else derive_seed(salt, release, fid, idx)
         sampled[idx] = (seed, random.Random(seed), sampled[a][2])
 
     # 第二輪：依序渲染。模板在分支內平均；同組配對不重用模板；同分支骨架重複就重新渲染。
@@ -341,6 +420,13 @@ def generate(fid: str, release: str, split: str, n: int, out_dir: Path | None = 
         "paired_items": sum(1 for it in items if it["pair_id"]),
     }
 
+    if split == "private":
+        overlap = {"params": sum(json.dumps(it["params"], sort_keys=True) in pub_params for it in items),
+                   "prompts": sum(it["prompt"] in pub_prompts for it in items)}
+        if any(overlap.values()):
+            raise SystemExit(f"{fid}：private 有 {overlap['params']} 題參數、{overlap['prompts']} 題題目和 public 相同"
+                             f"（重抽 {MAX_PARAM_RETRIES} 次仍避不開，參數空間可能太小）。未寫入任何檔案。")
+    body = "\n".join(json.dumps(i, ensure_ascii=False) for i in items) + "\n"
     manifest = {
         "family": fid, "family_version": spec["version"], "family_status": family_status,
         **hashes, "generator_version": gv,
@@ -348,14 +434,23 @@ def generate(fid: str, release: str, split: str, n: int, out_dir: Path | None = 
         "n": len(items), "rejected": len(rejected), "lineage": lineage, "as_of": as_of,
         "diversity": diversity,
     }
+    if split == "private":
+        manifest |= {"items_sha256": hashlib.sha256(body.encode()).hexdigest(),
+                     "public_manifest_sha256": hashlib.sha256(pub_raw).hexdigest(),
+                     "public_overlap": overlap, "public_collisions_dropped": public_dropped}
     if same_version_different_questions(out_dir, fid, manifest, items):
         raise SystemExit(
             f"{fid}：題目變了，但 family 檔（spec／rule／templates／sampler）與 GENERATOR_VERSION {GENERATOR_VERSION} 都沒變。"
             "改動來自共用產生器（gold/generate.py、tools/numerals.py、tools/sampling.py）時要 bump GENERATOR_VERSION，"
             "否則舊 log 的版本欄位和新題集一樣，aggregate 不會把它們標成過期。未寫入任何檔案。")
-    (out_dir / f"{fid}.jsonl").write_text("\n".join(json.dumps(i, ensure_ascii=False) for i in items) + "\n")
+    (out_dir / f"{fid}.jsonl").write_bytes(body.encode())
     (out_dir / f"{fid}.coverage.json").write_text(json.dumps({k: dict(v) for k, v in cov.items()} | {"n": len(items), "rejected": rejected}, ensure_ascii=False, indent=1))
     (out_dir / f"{fid}.manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1))
+    if seal_dir is not None:
+        if split != "private":
+            raise SystemExit("--seal-dir 只給 private split 用")
+        Path(seal_dir).mkdir(parents=True, exist_ok=True)
+        (Path(seal_dir) / f"{fid}.manifest.json").write_bytes((out_dir / f"{fid}.manifest.json").read_bytes())
     print(json.dumps({"n": len(items), "rejected": len(rejected), "branch": dict(cov["branch"])}, ensure_ascii=False))
     print(f"→ {out_dir / (fid + '.jsonl')}")
 
@@ -371,5 +466,8 @@ if __name__ == "__main__":
                     help="寫到這個目錄，不動 gold/releases（tools/reproduce.py 重生後和已提交的比對）")
     ap.add_argument("--pin-generator-version", default=None,
                     help="以這個版本標籤重生（已出貨的 release 用它 manifest 記的版本）；只能搭配 --out-dir")
+    ap.add_argument("--seal-dir", type=Path, default=None,
+                    help="private：把 manifest 原樣複製到這裡（gold/releases/<release>/sealed/，進 repo）；不含 salt 與題目")
     a = ap.parse_args()
-    generate(a.family, a.release, a.split, a.n, out_dir=a.out_dir, as_of=a.as_of, pin_generator_version=a.pin_generator_version)
+    generate(a.family, a.release, a.split, a.n, out_dir=a.out_dir, as_of=a.as_of, pin_generator_version=a.pin_generator_version,
+             seal_dir=a.seal_dir)

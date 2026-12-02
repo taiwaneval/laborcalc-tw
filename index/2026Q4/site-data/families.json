@@ -541,7 +541,21 @@
      }
     }
    },
-   "private_set": null
+   "private_set": {
+    "manifest_path": "gold/releases/2026Q4/sealed/annual_leave_days.manifest.json",
+    "manifest_sha256": "63b37707549d48fbed7ba5a08ee8130d568fb1d0c7b4e4473e0fc5511bda038d",
+    "items_sha256": "329752db871aa564d6493111f1cccb03c2a9ee7e6c4fbb71020246ad97c8a979",
+    "n": 200,
+    "as_of": "2026-10-09",
+    "generator_version": "0.7.0",
+    "public_manifest_sha256": "b8563fb49e2c968904821b3b636dbbf15a33c23de617a942e1882b45d9ba89fc",
+    "public_overlap": {
+     "params": 0,
+     "prompts": 0
+    },
+    "public_collisions_dropped": 0,
+    "matches_public_set": true
+   }
   },
   {
    "id": "overtime_pay",
@@ -1177,7 +1191,21 @@
      }
     }
    },
-   "private_set": null
+   "private_set": {
+    "manifest_path": "gold/releases/2026Q4/sealed/overtime_pay.manifest.json",
+    "manifest_sha256": "95f2c57f3a5cccaf480bd1f58200424cf6f3e1a1bde9743a63642846b04c336d",
+    "items_sha256": "eca5f6d594cff6c5a8d5304786957e5b80f07e8cbac8f1318f4f94c51ff41bde",
+    "n": 200,
+    "as_of": "2026-10-08",
+    "generator_version": "0.7.0",
+    "public_manifest_sha256": "2f4a15f3c8243ee151ed4b27cb895f32e571d536c01556c2bb3cfa1a7547a377",
+    "public_overlap": {
+     "params": 0,
+     "prompts": 0
+    },
+    "public_collisions_dropped": 0,
+    "matches_public_set": true
+   }
   }
  ]
 }

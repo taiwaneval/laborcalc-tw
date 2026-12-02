@@ -25,7 +25,7 @@ This command clones the current commit into a temporary directory, creates a fre
 | `annual_leave_days` | 0.1.3 | 200 |
 | `overtime_pay` | 0.2.2 | 200 |
 
-The 2026Q4 results cover 12 model targets. A target pairs a model with its serving setup (`model@quantization@hardware@mode`); for example, a 4-bit build on a local Mac is a different target from the same model served behind an API.
+The 2026Q4 results cover 16 model targets. A target pairs a model with its serving setup (`model@quantization@hardware@mode`); for example, a 4-bit build on a local Mac is a different target from the same model served behind an API.
 
 ![How LaborCalc-TW is built: the statute text is encoded into signed rules, the rules generate the questions, model runs fill a per-question score table, and the leaderboard is aggregated from it.](figures/pipeline.svg)
 
@@ -37,6 +37,7 @@ The work is organized in layers, and each layer is built only from the preceding
 | silver | `silver/inventory/<pcode>/` | An inventory of every paragraph in the statute, a triage of which paragraphs can be turned into calculations, and human review decisions (`reviews/*.yaml`). |
 | silver | `silver/families/<id>/` | A rule family: `spec.yaml` (the rule in prose, with its legal basis and scope), two independent implementations (`rule.py` and `rule.js`, cross-checked by `test_agreement.py`), question templates, the parameter sampler, and `hypotheses.py` (wrong rules that models are likely to apply). |
 | gold | `gold/releases/<release>/public/` | Generated questions (`*.jsonl`) and a per-family manifest recording the sha256 of the spec, rule, templates, and sampler, the generator version, and the date the questions were generated for. |
+| gold | `gold/releases/<release>/sealed/` | Manifests of the private split: the sha256 of the questions, the public manifest they were checked against, and the overlap with the public split (zero). No salt and no questions. |
 | eval | `eval/tasks/rules_registry.py` | The [Inspect AI](https://inspect.aisi.org.uk/) task that runs a model on a question set and scores it. |
 | eval | `eval/scores/<release>/` | The score table: one row per target and question (`items.jsonl`) with the parsed integer answer, whether it was correct, and error attribution, plus one record per evaluation run (`runs.json`). Contains no model output text. The index is computed from this table. |
 | index | `index/<release>/` | Scores per target and family (`index.json`), per-question results (`items.csv`), and a data bundle for the website (`site-data/`). |
@@ -58,7 +59,7 @@ Both `eval/attribute_errors.py` (for raw logs) and `eval/score_table.py` (for th
 ## Limitations
 
 - This release includes 2 rule families. It measures a narrow calculation skill and is not a general measure of legal knowledge.
-- Only the public split is released. A private split, generated with a secret salt, is kept to detect overfitting and is not published.
+- Only the public split is released. A private split, generated with a secret salt and sharing no parameters with the public split, is kept to detect overfitting and is not published. It was sealed on 2026-11-29, after the public release; `gold/releases/2026Q4/sealed/` holds its manifests, including the sha256 of each family's private questions. No private-split scores are published yet.
 - Each target ran once per family, so this release includes no run-to-run variance figures.
 - Error attribution reflects numerical agreement with a wrong rule, not the model's reasoning.
 - The rules model the law for evaluation purposes only. They are not legal advice, and a correct score does not mean a model's answers are legally reliable.

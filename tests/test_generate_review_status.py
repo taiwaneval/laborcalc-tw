@@ -72,7 +72,7 @@ def test_items_and_manifest_carry_all_four_signed_hashes(tmp_path, monkeypatch):
     want = fr.family_hashes(fdir)
     assert {k: man[k] for k in fr.HASH_FIELDS} == want
     assert all({k: it[k] for k in fr.HASH_FIELDS} == want for it in items)
-    assert man["generator_version"] == "0.6.0"
+    assert man["generator_version"] == "0.7.0"
 
 
 def test_editing_only_the_templates_changes_the_lineage(tmp_path, monkeypatch):

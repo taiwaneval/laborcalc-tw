@@ -23,4 +23,4 @@ def test_annual_leave_generation_is_deterministic_and_complete(tmp_path):
     assert all(("anchor_months" in it["knobs"]) == it["branch"].startswith("B") for it in items)
     assert sum(cov["anchor_months"].values()) == 60
     man = json.loads((a / "annual_leave_days.manifest.json").read_text())
-    assert man["lineage"]["laws"]["N0030001"]["units"] == ["N0030001/38/1"] and man["generator_version"] == "0.6.0"
+    assert man["lineage"]["laws"]["N0030001"]["units"] == ["N0030001/38/1"] and man["generator_version"] == "0.7.0"

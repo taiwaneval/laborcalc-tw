@@ -766,6 +766,206 @@
     }
    ],
    "n_items": 200
+  },
+  {
+   "log_file": "2026-11-24T12-20-24-00-00_annual-leave-days-2026Q4-public_ij3tdhY7yzK3AXtA2NqmVi.eval",
+   "log_sha256": "202057a3e4497a1082de1d5f8006114fc8b881fcd2389a1e791e084b1d3bddf4",
+   "log_status": "success",
+   "run_id": "ikCWP3DvYaeUCLHUog7BBq",
+   "created": "2026-11-24T12:20:24+00:00",
+   "model": "openai-api/openrouter/meta/muse-ember",
+   "evaluation_target": "muse-ember@api@openrouter@max",
+   "family": "annual_leave_days",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "max_openrouter",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.1.3",
+     "spec_sha256": "a0205489f0e0f165ebd9692ed2aca3fe17190346d7a03db770ccdddade6be254",
+     "rule_sha256": "ed6d1012e68c625a2a44906a5102cd41a0b0b91ae3b39b93c3ae7fc7aeead595",
+     "templates_sha256": "073e2530e76ecbed90478ce3fd549c0f72828a31a0fde9207e635f5318091314",
+     "sampler_sha256": "41f1acde2b6a2130aef4dddd64da1d4b1523a78325f81cbff7841905b873cf85",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
+  },
+  {
+   "log_file": "2026-11-24T12-27-50-00-00_overtime-pay-2026Q4-public_EPuiWSWHYDegd6h3AjfbTY.eval",
+   "log_sha256": "1938ea0cc766d7e6e830908a8a92799ace4d2d81f68922c2c547d1cbf5b6d401",
+   "log_status": "success",
+   "run_id": "3vccwM8NZdfroytBSWWtYW",
+   "created": "2026-11-24T12:27:50+00:00",
+   "model": "openai-api/openrouter/meta/muse-ember",
+   "evaluation_target": "muse-ember@api@openrouter@max",
+   "family": "overtime_pay",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "max_openrouter",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.2.2",
+     "spec_sha256": "632c7b7fc0fe99f03e76572ed37a443821545a10ef48f6cfe3abcb18e7b5ed57",
+     "rule_sha256": "e8862905b1df284d3f686b4a128b177ef130b1cf0726eddba90ae96a943f8fae",
+     "templates_sha256": "471ec16e1727bdb68ac744c322a6c0e70788707d7f62b33db99a4cbafea6b937",
+     "sampler_sha256": "a83134ac02f6e37973b9b511e63a9f7e04223395fa24cbe280c6c4bcdf5a45d8",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
+  },
+  {
+   "log_file": "2026-11-25T09-44-44-00-00_annual-leave-days-2026Q4-public_X94nAsjyww5TFg7H8uG2LY.eval",
+   "log_sha256": "6f166751a09f546278a5476f65883b3a28b298079b822a240b55525b71e1c511",
+   "log_status": "success",
+   "run_id": "WWnZLSp34QGYqaS6TVhWX4",
+   "created": "2026-11-25T09:44:44+00:00",
+   "model": "openai-api/openrouter/thinkingmachines/inkling-2-mini",
+   "evaluation_target": "inkling-2-mini@api@openrouter@max",
+   "family": "annual_leave_days",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "max_openrouter",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.1.3",
+     "spec_sha256": "a0205489f0e0f165ebd9692ed2aca3fe17190346d7a03db770ccdddade6be254",
+     "rule_sha256": "ed6d1012e68c625a2a44906a5102cd41a0b0b91ae3b39b93c3ae7fc7aeead595",
+     "templates_sha256": "073e2530e76ecbed90478ce3fd549c0f72828a31a0fde9207e635f5318091314",
+     "sampler_sha256": "41f1acde2b6a2130aef4dddd64da1d4b1523a78325f81cbff7841905b873cf85",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
+  },
+  {
+   "log_file": "2026-11-25T10-04-56-00-00_overtime-pay-2026Q4-public_VYasvnvKngPh7WCpJLknfX.eval",
+   "log_sha256": "32c420946ea0a39fc34984fa9fb6a47388b81e5e4ca58095120c792cb39ca179",
+   "log_status": "success",
+   "run_id": "C5Fi8EuN9aTh62AbQeKiGQ",
+   "created": "2026-11-25T10:04:56+00:00",
+   "model": "openai-api/openrouter/thinkingmachines/inkling-2-mini",
+   "evaluation_target": "inkling-2-mini@api@openrouter@max",
+   "family": "overtime_pay",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "max_openrouter",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.2.2",
+     "spec_sha256": "632c7b7fc0fe99f03e76572ed37a443821545a10ef48f6cfe3abcb18e7b5ed57",
+     "rule_sha256": "e8862905b1df284d3f686b4a128b177ef130b1cf0726eddba90ae96a943f8fae",
+     "templates_sha256": "471ec16e1727bdb68ac744c322a6c0e70788707d7f62b33db99a4cbafea6b937",
+     "sampler_sha256": "a83134ac02f6e37973b9b511e63a9f7e04223395fa24cbe280c6c4bcdf5a45d8",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
+  },
+  {
+   "log_file": "2026-11-30T14-56-22-00-00_annual-leave-days-2026Q4-public_RfyskSt5boK48QHfDkMmoM.eval",
+   "log_sha256": "43b15174c21d9eb68f720db3dd808d7f92cd48431c241b6e5c21da197ed89d4c",
+   "log_status": "success",
+   "run_id": "2EhLHihhLsZrwGEpaQLegg",
+   "created": "2026-11-30T14:56:22+00:00",
+   "model": "openai-api/omlx/LFM3-1.7B-MLX-4bit",
+   "evaluation_target": "lfm3-1.7b@mlx-4bit@mac-studio-applem1ultra@max",
+   "family": "annual_leave_days",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "enable",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.1.3",
+     "spec_sha256": "a0205489f0e0f165ebd9692ed2aca3fe17190346d7a03db770ccdddade6be254",
+     "rule_sha256": "ed6d1012e68c625a2a44906a5102cd41a0b0b91ae3b39b93c3ae7fc7aeead595",
+     "templates_sha256": "073e2530e76ecbed90478ce3fd549c0f72828a31a0fde9207e635f5318091314",
+     "sampler_sha256": "41f1acde2b6a2130aef4dddd64da1d4b1523a78325f81cbff7841905b873cf85",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
+  },
+  {
+   "log_file": "2026-11-30T17-48-49-00-00_overtime-pay-2026Q4-public_aDikBfZoApBCydeGAup8WU.eval",
+   "log_sha256": "323e18ea7c02de9ad4a314aad382b9b71d2127890f73deb24f2e03ac5aeda718",
+   "log_status": "success",
+   "run_id": "PQYKiwj8PXbLzBgKdi8hyX",
+   "created": "2026-11-30T17:48:49+00:00",
+   "model": "openai-api/omlx/LFM3-1.7B-MLX-4bit",
+   "evaluation_target": "lfm3-1.7b@mlx-4bit@mac-studio-applem1ultra@max",
+   "family": "overtime_pay",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "enable",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.2.2",
+     "spec_sha256": "632c7b7fc0fe99f03e76572ed37a443821545a10ef48f6cfe3abcb18e7b5ed57",
+     "rule_sha256": "e8862905b1df284d3f686b4a128b177ef130b1cf0726eddba90ae96a943f8fae",
+     "templates_sha256": "471ec16e1727bdb68ac744c322a6c0e70788707d7f62b33db99a4cbafea6b937",
+     "sampler_sha256": "a83134ac02f6e37973b9b511e63a9f7e04223395fa24cbe280c6c4bcdf5a45d8",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
+  },
+  {
+   "log_file": "2026-12-01T04-59-31-00-00_annual-leave-days-2026Q4-public_c5WMY6z6qF7eNvVwRkSHHU.eval",
+   "log_sha256": "614b00b8bd638561537384f834e734c841831d34413457b4e3a772468f5e1ef3",
+   "log_status": "success",
+   "run_id": "FzGWPrnj3pDWNHtAGTD4tN",
+   "created": "2026-12-01T04:59:31+00:00",
+   "model": "openai-api/omlx/Ternary-Bonsai-27B-mlx-2bit",
+   "evaluation_target": "ternary-bonsai-27b@mlx-2bit@mac-studio-applem1ultra@max",
+   "family": "annual_leave_days",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "enable",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.1.3",
+     "spec_sha256": "a0205489f0e0f165ebd9692ed2aca3fe17190346d7a03db770ccdddade6be254",
+     "rule_sha256": "ed6d1012e68c625a2a44906a5102cd41a0b0b91ae3b39b93c3ae7fc7aeead595",
+     "templates_sha256": "073e2530e76ecbed90478ce3fd549c0f72828a31a0fde9207e635f5318091314",
+     "sampler_sha256": "41f1acde2b6a2130aef4dddd64da1d4b1523a78325f81cbff7841905b873cf85",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
+  },
+  {
+   "log_file": "2026-12-01T11-48-55-00-00_overtime-pay-2026Q4-public_2Ku7dEa7mXMe8sRAXw4fbX.eval",
+   "log_sha256": "4d40da763f7a6cc7894529d59f8d9c6cce418a37bf1c6972765e7006cadbc609",
+   "log_status": "success",
+   "run_id": "TNyPdWNHzoySEoym4JGokj",
+   "created": "2026-12-01T11:48:55+00:00",
+   "model": "openai-api/omlx/Ternary-Bonsai-27B-mlx-2bit",
+   "evaluation_target": "ternary-bonsai-27b@mlx-2bit@mac-studio-applem1ultra@max",
+   "family": "overtime_pay",
+   "split": "public",
+   "answer_mode": "direct",
+   "thinking": "enable",
+   "fake": null,
+   "versions": [
+    {
+     "family_version": "0.2.2",
+     "spec_sha256": "632c7b7fc0fe99f03e76572ed37a443821545a10ef48f6cfe3abcb18e7b5ed57",
+     "rule_sha256": "e8862905b1df284d3f686b4a128b177ef130b1cf0726eddba90ae96a943f8fae",
+     "templates_sha256": "471ec16e1727bdb68ac744c322a6c0e70788707d7f62b33db99a4cbafea6b937",
+     "sampler_sha256": "a83134ac02f6e37973b9b511e63a9f7e04223395fa24cbe280c6c4bcdf5a45d8",
+     "generator_version": "0.5.0"
+    }
+   ],
+   "n_items": 200
   }
  ]
 }
