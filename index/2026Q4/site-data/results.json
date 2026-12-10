@@ -2800,6 +2800,204 @@
    "public_private_gap": null
   },
   {
+   "target": "muse-ember-1.1-free@api@opencode-go-free@max",
+   "model": "muse-ember-1.1-free",
+   "quantization": "api",
+   "hardware": "opencode-go-free",
+   "answer_mode": "max",
+   "is_fake": false,
+   "splits": {
+    "public": {
+     "score": 0.6605263157894736,
+     "status": "ok",
+     "reason": null,
+     "control_pass": 0.95,
+     "n_control": 20,
+     "family_scores": {
+      "annual_leave_days": 0.7947368421052632,
+      "overtime_pay": 0.5263157894736842
+     },
+     "runs": [
+      {
+       "family": "annual_leave_days",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 160,
+       "n_scored": 190,
+       "correct_scored": 151,
+       "accuracy": 0.7947368421052632,
+       "n_control": 10,
+       "correct_control": 9,
+       "control_pass": 0.9,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "B1": {
+         "correct": 21,
+         "n": 25,
+         "accuracy": 0.84,
+         "control": false
+        },
+        "B2": {
+         "correct": 19,
+         "n": 25,
+         "accuracy": 0.76,
+         "control": false
+        },
+        "B3": {
+         "correct": 5,
+         "n": 10,
+         "accuracy": 0.5,
+         "control": false
+        },
+        "S0": {
+         "correct": 9,
+         "n": 10,
+         "accuracy": 0.9,
+         "control": true
+        },
+        "S1": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S2": {
+         "correct": 19,
+         "n": 20,
+         "accuracy": 0.95,
+         "control": false
+        },
+        "S3": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S4": {
+         "correct": 18,
+         "n": 20,
+         "accuracy": 0.9,
+         "control": false
+        },
+        "S5": {
+         "correct": 16,
+         "n": 20,
+         "accuracy": 0.8,
+         "control": false
+        },
+        "S6": {
+         "correct": 9,
+         "n": 20,
+         "accuracy": 0.45,
+         "control": false
+        },
+        "S7": {
+         "correct": 4,
+         "n": 10,
+         "accuracy": 0.4,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-09T13-24-05-00-00_annual-leave-days-2026Q4-public_LHgmeGdPELxzJhNkZdqHNQ.eval",
+       "log_sha256": "70579fe25c095a324261d161fc6d01c1bdd0b8176aacff28941452a59456e936",
+       "run_id": "nyU59aRHgcs5U74bpy3m8T",
+       "model": "opencode-eval/muse-ember-1.1-free",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-09T13-24-05-00-00_annual-leave-days-2026Q4-public_LHgmeGdPELxzJhNkZdqHNQ.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-09T13:24:05+00:00",
+       "stale": false,
+       "stale_fields": []
+      },
+      {
+       "family": "overtime_pay",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 110,
+       "n_scored": 190,
+       "correct_scored": 100,
+       "accuracy": 0.5263157894736842,
+       "n_control": 10,
+       "correct_control": 10,
+       "control_pass": 1.0,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "H1": {
+         "correct": 3,
+         "n": 20,
+         "accuracy": 0.15,
+         "control": false
+        },
+        "H2": {
+         "correct": 1,
+         "n": 15,
+         "accuracy": 0.06666666666666667,
+         "control": false
+        },
+        "H3": {
+         "correct": 5,
+         "n": 15,
+         "accuracy": 0.3333333333333333,
+         "control": false
+        },
+        "R1": {
+         "correct": 15,
+         "n": 30,
+         "accuracy": 0.5,
+         "control": false
+        },
+        "R2": {
+         "correct": 15,
+         "n": 30,
+         "accuracy": 0.5,
+         "control": false
+        },
+        "R3": {
+         "correct": 14,
+         "n": 20,
+         "accuracy": 0.7,
+         "control": false
+        },
+        "W0": {
+         "correct": 10,
+         "n": 10,
+         "accuracy": 1.0,
+         "control": true
+        },
+        "W1": {
+         "correct": 23,
+         "n": 30,
+         "accuracy": 0.7666666666666667,
+         "control": false
+        },
+        "W2": {
+         "correct": 24,
+         "n": 30,
+         "accuracy": 0.8,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-09T14-28-17-00-00_overtime-pay-2026Q4-public_Ub96rmqkuDkqhSrBSDjBZd.eval",
+       "log_sha256": "21545a9c85c1c3940480ce7caf93c631c2d4871d85f6dbbbf6c72aa68b015c1d",
+       "run_id": "8SrduujXtGUYUuGUzTi7yS",
+       "model": "opencode-eval/muse-ember-1.1-free",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-09T14-28-17-00-00_overtime-pay-2026Q4-public_Ub96rmqkuDkqhSrBSDjBZd.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-09T14:28:17+00:00",
+       "stale": false,
+       "stale_fields": []
+      }
+     ]
+    }
+   },
+   "public_private_gap": null
+  },
+  {
    "target": "muse-ember@api@openrouter@max",
    "model": "muse-ember",
    "quantization": "api",
@@ -3385,6 +3583,402 @@
        "log_path": "eval/logs/2026Q4/2026-11-10T14-07-17-00-00_overtime-pay-2026Q4-public_RhV5rau6VH8geUPVfXrEc5.eval",
        "log_withheld": false,
        "evaluated_at": "2026-11-10T14:07:17+00:00",
+       "stale": false,
+       "stale_fields": []
+      }
+     ]
+    }
+   },
+   "public_private_gap": null
+  },
+  {
+   "target": "qwen4-35b-a3b@q4_k_m-gguf@mac-studio-applem1ultra@max",
+   "model": "qwen4-35b-a3b",
+   "quantization": "q4_k_m-gguf",
+   "hardware": "mac-studio-applem1ultra",
+   "answer_mode": "max",
+   "is_fake": false,
+   "splits": {
+    "public": {
+     "score": 0.4421052631578948,
+     "status": "ok",
+     "reason": null,
+     "control_pass": 0.9,
+     "n_control": 20,
+     "family_scores": {
+      "annual_leave_days": 0.5368421052631579,
+      "overtime_pay": 0.3473684210526316
+     },
+     "runs": [
+      {
+       "family": "annual_leave_days",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 110,
+       "n_scored": 190,
+       "correct_scored": 102,
+       "accuracy": 0.5368421052631579,
+       "n_control": 10,
+       "correct_control": 8,
+       "control_pass": 0.8,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "B1": {
+         "correct": 12,
+         "n": 25,
+         "accuracy": 0.48,
+         "control": false
+        },
+        "B2": {
+         "correct": 9,
+         "n": 25,
+         "accuracy": 0.36,
+         "control": false
+        },
+        "B3": {
+         "correct": 5,
+         "n": 10,
+         "accuracy": 0.5,
+         "control": false
+        },
+        "S0": {
+         "correct": 8,
+         "n": 10,
+         "accuracy": 0.8,
+         "control": true
+        },
+        "S1": {
+         "correct": 19,
+         "n": 20,
+         "accuracy": 0.95,
+         "control": false
+        },
+        "S2": {
+         "correct": 18,
+         "n": 20,
+         "accuracy": 0.9,
+         "control": false
+        },
+        "S3": {
+         "correct": 7,
+         "n": 20,
+         "accuracy": 0.35,
+         "control": false
+        },
+        "S4": {
+         "correct": 11,
+         "n": 20,
+         "accuracy": 0.55,
+         "control": false
+        },
+        "S5": {
+         "correct": 9,
+         "n": 20,
+         "accuracy": 0.45,
+         "control": false
+        },
+        "S6": {
+         "correct": 3,
+         "n": 20,
+         "accuracy": 0.15,
+         "control": false
+        },
+        "S7": {
+         "correct": 9,
+         "n": 10,
+         "accuracy": 0.9,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-09T06-13-18-00-00_annual-leave-days-2026Q4-public_UCHYJnLRxrrLVsALvSyDgy.eval",
+       "log_sha256": "0487be76cd7b3779fdd80d4b04de08fefb5eb14dfc91327507f47148fc13e46b",
+       "run_id": "jJCHNZHojpxr934ncj2rDy",
+       "model": "openai-api/llamacpp/qwen4-35b-a3b",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-09T06-13-18-00-00_annual-leave-days-2026Q4-public_UCHYJnLRxrrLVsALvSyDgy.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-09T06:13:18+00:00",
+       "stale": false,
+       "stale_fields": []
+      },
+      {
+       "family": "overtime_pay",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 76,
+       "n_scored": 190,
+       "correct_scored": 66,
+       "accuracy": 0.3473684210526316,
+       "n_control": 10,
+       "correct_control": 10,
+       "control_pass": 1.0,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "H1": {
+         "correct": 5,
+         "n": 20,
+         "accuracy": 0.25,
+         "control": false
+        },
+        "H2": {
+         "correct": 1,
+         "n": 15,
+         "accuracy": 0.06666666666666667,
+         "control": false
+        },
+        "H3": {
+         "correct": 5,
+         "n": 15,
+         "accuracy": 0.3333333333333333,
+         "control": false
+        },
+        "R1": {
+         "correct": 9,
+         "n": 30,
+         "accuracy": 0.3,
+         "control": false
+        },
+        "R2": {
+         "correct": 10,
+         "n": 30,
+         "accuracy": 0.3333333333333333,
+         "control": false
+        },
+        "R3": {
+         "correct": 1,
+         "n": 20,
+         "accuracy": 0.05,
+         "control": false
+        },
+        "W0": {
+         "correct": 10,
+         "n": 10,
+         "accuracy": 1.0,
+         "control": true
+        },
+        "W1": {
+         "correct": 20,
+         "n": 30,
+         "accuracy": 0.6666666666666666,
+         "control": false
+        },
+        "W2": {
+         "correct": 15,
+         "n": 30,
+         "accuracy": 0.5,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-09T10-44-18-00-00_overtime-pay-2026Q4-public_9aZcFi2oXaLYiE94CRr8cP.eval",
+       "log_sha256": "62926db4de98202cc615ba22478679e304cecd354295d04641ec797609c21b84",
+       "run_id": "aLQWqQnGGcz5sYsPf59r7H",
+       "model": "openai-api/llamacpp/qwen4-35b-a3b",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-09T10-44-18-00-00_overtime-pay-2026Q4-public_9aZcFi2oXaLYiE94CRr8cP.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-09T10:44:18+00:00",
+       "stale": false,
+       "stale_fields": []
+      }
+     ]
+    }
+   },
+   "public_private_gap": null
+  },
+  {
+   "target": "qwen4-max@api@bailian@max",
+   "model": "qwen4-max",
+   "quantization": "api",
+   "hardware": "bailian",
+   "answer_mode": "max",
+   "is_fake": false,
+   "splits": {
+    "public": {
+     "score": 0.9447368421052631,
+     "status": "ok",
+     "reason": null,
+     "control_pass": 0.95,
+     "n_control": 20,
+     "family_scores": {
+      "annual_leave_days": 0.9421052631578948,
+      "overtime_pay": 0.9473684210526315
+     },
+     "runs": [
+      {
+       "family": "annual_leave_days",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 188,
+       "n_scored": 190,
+       "correct_scored": 179,
+       "accuracy": 0.9421052631578948,
+       "n_control": 10,
+       "correct_control": 9,
+       "control_pass": 0.9,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "B1": {
+         "correct": 23,
+         "n": 25,
+         "accuracy": 0.92,
+         "control": false
+        },
+        "B2": {
+         "correct": 22,
+         "n": 25,
+         "accuracy": 0.88,
+         "control": false
+        },
+        "B3": {
+         "correct": 7,
+         "n": 10,
+         "accuracy": 0.7,
+         "control": false
+        },
+        "S0": {
+         "correct": 9,
+         "n": 10,
+         "accuracy": 0.9,
+         "control": true
+        },
+        "S1": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S2": {
+         "correct": 19,
+         "n": 20,
+         "accuracy": 0.95,
+         "control": false
+        },
+        "S3": {
+         "correct": 19,
+         "n": 20,
+         "accuracy": 0.95,
+         "control": false
+        },
+        "S4": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S5": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S6": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S7": {
+         "correct": 9,
+         "n": 10,
+         "accuracy": 0.9,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-07T14-00-01-00-00_annual-leave-days-2026Q4-public_D6wh4GG3nig9utyrcX9hqQ.eval",
+       "log_sha256": "f487abed3e68cffcb9520f4b3be5b817e6b83db2a64d91e84db1a9f327092f37",
+       "run_id": "hZFEUZpnbRv2f6vtqLnx4s",
+       "model": "bailian-cli/qwen4-max",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-07T14-00-01-00-00_annual-leave-days-2026Q4-public_D6wh4GG3nig9utyrcX9hqQ.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-07T14:00:01+00:00",
+       "stale": false,
+       "stale_fields": []
+      },
+      {
+       "family": "overtime_pay",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 190,
+       "n_scored": 190,
+       "correct_scored": 180,
+       "accuracy": 0.9473684210526315,
+       "n_control": 10,
+       "correct_control": 10,
+       "control_pass": 1.0,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "H1": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "H2": {
+         "correct": 15,
+         "n": 15,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "H3": {
+         "correct": 15,
+         "n": 15,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "R1": {
+         "correct": 27,
+         "n": 30,
+         "accuracy": 0.9,
+         "control": false
+        },
+        "R2": {
+         "correct": 29,
+         "n": 30,
+         "accuracy": 0.9666666666666667,
+         "control": false
+        },
+        "R3": {
+         "correct": 15,
+         "n": 20,
+         "accuracy": 0.75,
+         "control": false
+        },
+        "W0": {
+         "correct": 10,
+         "n": 10,
+         "accuracy": 1.0,
+         "control": true
+        },
+        "W1": {
+         "correct": 29,
+         "n": 30,
+         "accuracy": 0.9666666666666667,
+         "control": false
+        },
+        "W2": {
+         "correct": 30,
+         "n": 30,
+         "accuracy": 1.0,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-07T14-04-03-00-00_overtime-pay-2026Q4-public_iDz4dQEmpyaBxnpBZbYDae.eval",
+       "log_sha256": "4c1eda0ed00cbc2ad75ee1c64e4b238b52302b0da45e1e2b09d3cc4837f81f3b",
+       "run_id": "AiXahMfxWjH3Uu4AMWGL6y",
+       "model": "bailian-cli/qwen4-max",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-07T14-04-03-00-00_overtime-pay-2026Q4-public_iDz4dQEmpyaBxnpBZbYDae.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-07T14:04:03+00:00",
        "stale": false,
        "stale_fields": []
       }
