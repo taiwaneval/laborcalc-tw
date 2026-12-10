@@ -25,7 +25,7 @@ This command clones the current commit into a temporary directory, creates a fre
 | `annual_leave_days` | 0.1.3 | 200 |
 | `overtime_pay` | 0.2.2 | 200 |
 
-The 2026Q4 results cover 19 model targets. A target pairs a model with its serving setup (`model@quantization@hardware@mode`); for example, a 4-bit build on a local Mac is a different target from the same model served behind an API.
+The 2026Q4 results cover 18 model targets. A target pairs a model with its serving setup (`model@quantization@hardware@mode`); for example, a 4-bit build on a local Mac is a different target from the same model served behind an API.
 
 ![How LaborCalc-TW is built: the statute text is encoded into signed rules, the rules generate the questions, model runs fill a per-question score table, and the leaderboard is aggregated from it.](figures/pipeline.svg)
 

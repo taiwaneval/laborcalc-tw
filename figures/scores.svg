@@ -1,76 +1,73 @@
-<svg viewBox="0 0 956 668" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scores-title scores-desc">
+<svg viewBox="0 0 956 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scores-title scores-desc">
 <title id="scores-title">LaborCalc-TW 2026Q4: score by model</title>
-<desc id="scores-desc">qwen4-max 0.94; DeepSeek-V4.1-Flash 0.93; GPT-6 Luna 0.93; Beam 1.0 0.72; muse-ember-1.1-free 0.66; Claude Haiku 5.5 0.60; GLM-5.3-Flash 0.59; Qwen3.8-Flash 0.54; qwen4-35b-a3b 0.44; muse-ember 0.30; inkling-2-mini 0.17; Qwen3.8-27B 0.17; TAIDE 12B 0.13; gpt-oss-20b 0.07; Gemma 4 12B 0.06; Breeze 2 8B 0.04; Flint 1.0 0.04; ternary-bonsai-27b 0.03; lfm3-1.7b 0.03; naive solver 0.63</desc>
-<rect width="956" height="668" rx="8" fill="#FFFFFF"/>
+<desc id="scores-desc">DeepSeek-V4.1-Flash 0.93; GPT-6 Luna 0.93; Beam 1.0 0.72; muse-ember-1.1-free 0.66; Claude Haiku 5.5 0.60; GLM-5.3-Flash 0.59; Qwen3.8-Flash 0.54; qwen4-35b-a3b 0.44; muse-ember 0.30; inkling-2-mini 0.17; Qwen3.8-27B 0.17; TAIDE 12B 0.13; gpt-oss-20b 0.07; Gemma 4 12B 0.06; Breeze 2 8B 0.04; Flint 1.0 0.04; ternary-bonsai-27b 0.03; lfm3-1.7b 0.03; naive solver 0.63</desc>
+<rect width="956" height="640" rx="8" fill="#FFFFFF"/>
 <text x="24" y="36" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#202526">LaborCalc-TW 2026Q4: score by model</text>
 <text x="24" y="58" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#465156">Mean accuracy across rule families, public split. Higher is better.</text>
-<line x1="212.0" y1="84" x2="212.0" y2="624" stroke="#E0E5E7" stroke-width="1"/>
-<text x="212.0" y="642" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0</text>
-<line x1="382.0" y1="84" x2="382.0" y2="624" stroke="#E0E5E7" stroke-width="1"/>
-<text x="382.0" y="642" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0.25</text>
-<line x1="552.0" y1="84" x2="552.0" y2="624" stroke="#E0E5E7" stroke-width="1"/>
-<text x="552.0" y="642" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0.5</text>
-<line x1="722.0" y1="84" x2="722.0" y2="624" stroke="#E0E5E7" stroke-width="1"/>
-<text x="722.0" y="642" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0.75</text>
-<line x1="892.0" y1="84" x2="892.0" y2="624" stroke="#E0E5E7" stroke-width="1"/>
-<text x="892.0" y="642" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">1</text>
-<line x1="637.9" y1="80" x2="637.9" y2="624" stroke="#70858E" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="212.0" y1="84" x2="212.0" y2="596" stroke="#E0E5E7" stroke-width="1"/>
+<text x="212.0" y="614" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0</text>
+<line x1="382.0" y1="84" x2="382.0" y2="596" stroke="#E0E5E7" stroke-width="1"/>
+<text x="382.0" y="614" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0.25</text>
+<line x1="552.0" y1="84" x2="552.0" y2="596" stroke="#E0E5E7" stroke-width="1"/>
+<text x="552.0" y="614" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0.5</text>
+<line x1="722.0" y1="84" x2="722.0" y2="596" stroke="#E0E5E7" stroke-width="1"/>
+<text x="722.0" y="614" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">0.75</text>
+<line x1="892.0" y1="84" x2="892.0" y2="596" stroke="#E0E5E7" stroke-width="1"/>
+<text x="892.0" y="614" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156" text-anchor="middle">1</text>
+<line x1="637.9" y1="80" x2="637.9" y2="596" stroke="#70858E" stroke-width="1.5" stroke-dasharray="4,3"/>
 <text x="643.9" y="86" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#465156">naive solver 0.63</text>
-<text x="200" y="110.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">qwen4-max</text>
-<path d="M212.0 98.0 H850.4 Q854.4 98.0 854.4 102.0 V110.0 Q854.4 114.0 850.4 114.0 H212.0 Z" fill="#193C4B"/>
-<text x="860.4" y="110.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.94</text>
-<text x="200" y="138.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">DeepSeek-V4.1-Flash</text>
-<path d="M212.0 126.0 H843.3 Q847.3 126.0 847.3 130.0 V138.0 Q847.3 142.0 843.3 142.0 H212.0 Z" fill="#193C4B"/>
-<text x="853.3" y="138.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.93</text>
-<text x="200" y="166.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">GPT-6 Luna</text>
-<path d="M212.0 154.0 H841.5 Q845.5 154.0 845.5 158.0 V166.0 Q845.5 170.0 841.5 170.0 H212.0 Z" fill="#193C4B"/>
-<text x="851.5" y="166.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.93</text>
-<text x="200" y="194.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Beam 1.0</text>
-<path d="M212.0 182.0 H694.7 Q698.7 182.0 698.7 186.0 V194.0 Q698.7 198.0 694.7 198.0 H212.0 Z" fill="#193C4B"/>
-<text x="704.7" y="194.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.72</text>
-<text x="200" y="222.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">muse-ember-1.1-free</text>
-<path d="M212.0 210.0 H657.2 Q661.2 210.0 661.2 214.0 V222.0 Q661.2 226.0 657.2 226.0 H212.0 Z" fill="#193C4B"/>
-<text x="667.2" y="222.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.66</text>
-<text x="200" y="250.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Claude Haiku 5.5</text>
-<path d="M212.0 238.0 H616.0 Q620.0 238.0 620.0 242.0 V250.0 Q620.0 254.0 616.0 254.0 H212.0 Z" fill="#193C4B"/>
-<text x="626.0" y="250.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.60</text>
-<text x="200" y="278.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">GLM-5.3-Flash</text>
-<path d="M212.0 266.0 H610.6 Q614.6 266.0 614.6 270.0 V278.0 Q614.6 282.0 610.6 282.0 H212.0 Z" fill="#193C4B"/>
-<text x="620.6" y="278.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.59</text>
-<text x="200" y="306.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Qwen3.8-Flash</text>
-<path d="M212.0 294.0 H578.4 Q582.4 294.0 582.4 298.0 V306.0 Q582.4 310.0 578.4 310.0 H212.0 Z" fill="#193C4B"/>
-<text x="588.4" y="306.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.54</text>
-<text x="200" y="334.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">qwen4-35b-a3b</text>
-<path d="M212.0 322.0 H508.6 Q512.6 322.0 512.6 326.0 V334.0 Q512.6 338.0 508.6 338.0 H212.0 Z" fill="#193C4B"/>
-<text x="518.6" y="334.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.44</text>
-<text x="200" y="362.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">muse-ember</text>
-<path d="M212.0 350.0 H413.8 Q417.8 350.0 417.8 354.0 V362.0 Q417.8 366.0 413.8 366.0 H212.0 Z" fill="#193C4B"/>
-<text x="423.8" y="362.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.30</text>
-<text x="200" y="390.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">inkling-2-mini</text>
-<path d="M212.0 378.0 H322.5 Q326.5 378.0 326.5 382.0 V390.0 Q326.5 394.0 322.5 394.0 H212.0 Z" fill="#193C4B"/>
-<text x="332.5" y="390.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.17</text>
-<text x="200" y="418.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Qwen3.8-27B</text>
-<path d="M212.0 406.0 H320.7 Q324.7 406.0 324.7 410.0 V418.0 Q324.7 422.0 320.7 422.0 H212.0 Z" fill="#193C4B"/>
-<text x="330.7" y="418.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.17</text>
-<text x="200" y="446.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">TAIDE 12B</text>
-<path d="M212.0 434.0 H299.3 Q303.3 434.0 303.3 438.0 V446.0 Q303.3 450.0 299.3 450.0 H212.0 Z" fill="#193C4B"/>
-<text x="309.3" y="446.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.13</text>
-<text x="200" y="474.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">gpt-oss-20b</text>
-<path d="M212.0 462.0 H258.1 Q262.1 462.0 262.1 466.0 V474.0 Q262.1 478.0 258.1 478.0 H212.0 Z" fill="#193C4B"/>
-<text x="268.1" y="474.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.07</text>
-<text x="200" y="502.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Gemma 4 12B</text>
-<path d="M212.0 490.0 H249.2 Q253.2 490.0 253.2 494.0 V502.0 Q253.2 506.0 249.2 506.0 H212.0 Z" fill="#193C4B"/>
-<text x="259.2" y="502.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.06</text>
-<text x="200" y="530.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Breeze 2 8B</text>
+<text x="200" y="110.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">DeepSeek-V4.1-Flash</text>
+<path d="M212.0 98.0 H843.3 Q847.3 98.0 847.3 102.0 V110.0 Q847.3 114.0 843.3 114.0 H212.0 Z" fill="#193C4B"/>
+<text x="853.3" y="110.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.93</text>
+<text x="200" y="138.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">GPT-6 Luna</text>
+<path d="M212.0 126.0 H841.5 Q845.5 126.0 845.5 130.0 V138.0 Q845.5 142.0 841.5 142.0 H212.0 Z" fill="#193C4B"/>
+<text x="851.5" y="138.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.93</text>
+<text x="200" y="166.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Beam 1.0</text>
+<path d="M212.0 154.0 H694.7 Q698.7 154.0 698.7 158.0 V166.0 Q698.7 170.0 694.7 170.0 H212.0 Z" fill="#193C4B"/>
+<text x="704.7" y="166.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.72</text>
+<text x="200" y="194.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">muse-ember-1.1-free</text>
+<path d="M212.0 182.0 H657.2 Q661.2 182.0 661.2 186.0 V194.0 Q661.2 198.0 657.2 198.0 H212.0 Z" fill="#193C4B"/>
+<text x="667.2" y="194.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.66</text>
+<text x="200" y="222.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Claude Haiku 5.5</text>
+<path d="M212.0 210.0 H616.0 Q620.0 210.0 620.0 214.0 V222.0 Q620.0 226.0 616.0 226.0 H212.0 Z" fill="#193C4B"/>
+<text x="626.0" y="222.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.60</text>
+<text x="200" y="250.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">GLM-5.3-Flash</text>
+<path d="M212.0 238.0 H610.6 Q614.6 238.0 614.6 242.0 V250.0 Q614.6 254.0 610.6 254.0 H212.0 Z" fill="#193C4B"/>
+<text x="620.6" y="250.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.59</text>
+<text x="200" y="278.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Qwen3.8-Flash</text>
+<path d="M212.0 266.0 H578.4 Q582.4 266.0 582.4 270.0 V278.0 Q582.4 282.0 578.4 282.0 H212.0 Z" fill="#193C4B"/>
+<text x="588.4" y="278.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.54</text>
+<text x="200" y="306.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">qwen4-35b-a3b</text>
+<path d="M212.0 294.0 H508.6 Q512.6 294.0 512.6 298.0 V306.0 Q512.6 310.0 508.6 310.0 H212.0 Z" fill="#193C4B"/>
+<text x="518.6" y="306.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.44</text>
+<text x="200" y="334.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">muse-ember</text>
+<path d="M212.0 322.0 H413.8 Q417.8 322.0 417.8 326.0 V334.0 Q417.8 338.0 413.8 338.0 H212.0 Z" fill="#193C4B"/>
+<text x="423.8" y="334.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.30</text>
+<text x="200" y="362.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">inkling-2-mini</text>
+<path d="M212.0 350.0 H322.5 Q326.5 350.0 326.5 354.0 V362.0 Q326.5 366.0 322.5 366.0 H212.0 Z" fill="#193C4B"/>
+<text x="332.5" y="362.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.17</text>
+<text x="200" y="390.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Qwen3.8-27B</text>
+<path d="M212.0 378.0 H320.7 Q324.7 378.0 324.7 382.0 V390.0 Q324.7 394.0 320.7 394.0 H212.0 Z" fill="#193C4B"/>
+<text x="330.7" y="390.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.17</text>
+<text x="200" y="418.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">TAIDE 12B</text>
+<path d="M212.0 406.0 H299.3 Q303.3 406.0 303.3 410.0 V418.0 Q303.3 422.0 299.3 422.0 H212.0 Z" fill="#193C4B"/>
+<text x="309.3" y="418.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.13</text>
+<text x="200" y="446.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">gpt-oss-20b</text>
+<path d="M212.0 434.0 H258.1 Q262.1 434.0 262.1 438.0 V446.0 Q262.1 450.0 258.1 450.0 H212.0 Z" fill="#193C4B"/>
+<text x="268.1" y="446.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.07</text>
+<text x="200" y="474.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Gemma 4 12B</text>
+<path d="M212.0 462.0 H249.2 Q253.2 462.0 253.2 466.0 V474.0 Q253.2 478.0 249.2 478.0 H212.0 Z" fill="#193C4B"/>
+<text x="259.2" y="474.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.06</text>
+<text x="200" y="502.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Breeze 2 8B</text>
+<path d="M212.0 490.0 H233.1 Q237.1 490.0 237.1 494.0 V502.0 Q237.1 506.0 233.1 506.0 H212.0 Z" fill="#193C4B"/>
+<text x="243.1" y="502.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.04</text>
+<text x="200" y="530.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Flint 1.0</text>
 <path d="M212.0 518.0 H233.1 Q237.1 518.0 237.1 522.0 V530.0 Q237.1 534.0 233.1 534.0 H212.0 Z" fill="#193C4B"/>
 <text x="243.1" y="530.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.04</text>
-<text x="200" y="558.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">Flint 1.0</text>
-<path d="M212.0 546.0 H233.1 Q237.1 546.0 237.1 550.0 V558.0 Q237.1 562.0 233.1 562.0 H212.0 Z" fill="#193C4B"/>
-<text x="243.1" y="558.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.04</text>
-<text x="200" y="586.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">ternary-bonsai-27b</text>
-<path d="M212.0 574.0 H231.3 Q235.3 574.0 235.3 578.0 V586.0 Q235.3 590.0 231.3 590.0 H212.0 Z" fill="#193C4B"/>
-<text x="241.3" y="586.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.03</text>
-<text x="200" y="614.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">lfm3-1.7b</text>
-<path d="M212.0 602.0 H227.7 Q231.7 602.0 231.7 606.0 V614.0 Q231.7 618.0 227.7 618.0 H212.0 Z" fill="#193C4B"/>
-<text x="237.7" y="614.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.03</text>
+<text x="200" y="558.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">ternary-bonsai-27b</text>
+<path d="M212.0 546.0 H231.3 Q235.3 546.0 235.3 550.0 V558.0 Q235.3 562.0 231.3 562.0 H212.0 Z" fill="#193C4B"/>
+<text x="241.3" y="558.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.03</text>
+<text x="200" y="586.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202526" text-anchor="end">lfm3-1.7b</text>
+<path d="M212.0 574.0 H227.7 Q231.7 574.0 231.7 578.0 V586.0 Q231.7 590.0 227.7 590.0 H212.0 Z" fill="#193C4B"/>
+<text x="237.7" y="586.0" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202526" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">0.03</text>
 </svg>
