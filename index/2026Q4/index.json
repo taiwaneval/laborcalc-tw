@@ -4,7 +4,7 @@
  "methodology_version": "0.2.0-draft",
  "mode": "release",
  "release_blockers": [],
- "generated_at": "2026-12-10T16:10:05+08:00",
+ "generated_at": "2026-12-18T13:10:20+08:00",
  "weights": {
   "annual_leave_days": 1.0,
   "overtime_pay": 1.0
@@ -4858,6 +4858,454 @@
        "log_sha256": "21545a9c85c1c3940480ce7caf93c631c2d4871d85f6dbbbf6c72aa68b015c1d",
        "run_id": "8SrduujXtGUYUuGUzTi7yS",
        "model": "opencode-eval/muse-ember-1.1-free",
+       "fake": null
+      }
+     }
+    }
+   },
+   "public_private_gap": null
+  },
+  "deepseek-v4.1-flash-1214@api@opencode@max": {
+   "splits": {
+    "public": {
+     "score": 0.8368421052631578,
+     "control_pass": 1.0,
+     "n_control": 20,
+     "status": "ok",
+     "reason": null,
+     "family_scores": {
+      "annual_leave_days": 0.9210526315789473,
+      "overtime_pay": 0.7526315789473684
+     },
+     "families": {
+      "annual_leave_days": {
+       "n": 200,
+       "expected_n": 200,
+       "correct": 185,
+       "n_scored": 190,
+       "correct_scored": 175,
+       "accuracy": 0.9210526315789473,
+       "repeats": {
+        "n_runs": 1,
+        "accuracies": [
+         0.9210526315789473
+        ],
+        "mean": 0.9210526315789473,
+        "min": 0.9210526315789473,
+        "max": 0.9210526315789473,
+        "log_files": [
+         "2026-12-17T16-11-02-00-00_annual-leave-days-2026Q4-public_aWkdH7H2eA7w9wbUvUJCgy.eval"
+        ]
+       },
+       "n_control": 10,
+       "correct_control": 10,
+       "control_pass": 1.0,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "phrasing_consistency": {
+        "pairs": 19,
+        "consistent": 16,
+        "rate": 0.8421052631578947,
+        "both_correct": 16,
+        "both_wrong": 0,
+        "flipped": 3
+       },
+       "spec_mismatch": null,
+       "n_error": 0,
+       "by_branch": {
+        "B1": {
+         "correct": 24,
+         "n": 25,
+         "accuracy": 0.96,
+         "control": false
+        },
+        "B2": {
+         "correct": 16,
+         "n": 25,
+         "accuracy": 0.64,
+         "control": false
+        },
+        "B3": {
+         "correct": 6,
+         "n": 10,
+         "accuracy": 0.6,
+         "control": false
+        },
+        "S0": {
+         "correct": 10,
+         "n": 10,
+         "accuracy": 1.0,
+         "control": true
+        },
+        "S1": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S2": {
+         "correct": 19,
+         "n": 20,
+         "accuracy": 0.95,
+         "control": false
+        },
+        "S3": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S4": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S5": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S6": {
+         "correct": 20,
+         "n": 20,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "S7": {
+         "correct": 10,
+         "n": 10,
+         "accuracy": 1.0,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-17T16-11-02-00-00_annual-leave-days-2026Q4-public_aWkdH7H2eA7w9wbUvUJCgy.eval",
+       "log_sha256": "9214660017744fde14a7d9e03ecb9d439cc9621d3b996c3e16bb8c285717283e",
+       "run_id": "Z7oVaYQC4XUQxKtX7VVptT",
+       "model": "openai-api/opencode/deepseek-v4.1-flash",
+       "fake": null
+      },
+      "overtime_pay": {
+       "n": 200,
+       "expected_n": 200,
+       "correct": 153,
+       "n_scored": 190,
+       "correct_scored": 143,
+       "accuracy": 0.7526315789473684,
+       "repeats": {
+        "n_runs": 1,
+        "accuracies": [
+         0.7526315789473684
+        ],
+        "mean": 0.7526315789473684,
+        "min": 0.7526315789473684,
+        "max": 0.7526315789473684,
+        "log_files": [
+         "2026-12-17T16-57-38-00-00_overtime-pay-2026Q4-public_MgpfPLeoeai2FoW4D3mC3u.eval"
+        ]
+       },
+       "n_control": 10,
+       "correct_control": 10,
+       "control_pass": 1.0,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "phrasing_consistency": {
+        "pairs": 19,
+        "consistent": 14,
+        "rate": 0.7368421052631579,
+        "both_correct": 13,
+        "both_wrong": 1,
+        "flipped": 5
+       },
+       "spec_mismatch": null,
+       "n_error": 0,
+       "by_branch": {
+        "H1": {
+         "correct": 14,
+         "n": 20,
+         "accuracy": 0.7,
+         "control": false
+        },
+        "H2": {
+         "correct": 15,
+         "n": 15,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "H3": {
+         "correct": 15,
+         "n": 15,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "R1": {
+         "correct": 12,
+         "n": 30,
+         "accuracy": 0.4,
+         "control": false
+        },
+        "R2": {
+         "correct": 21,
+         "n": 30,
+         "accuracy": 0.7,
+         "control": false
+        },
+        "R3": {
+         "correct": 7,
+         "n": 20,
+         "accuracy": 0.35,
+         "control": false
+        },
+        "W0": {
+         "correct": 10,
+         "n": 10,
+         "accuracy": 1.0,
+         "control": true
+        },
+        "W1": {
+         "correct": 30,
+         "n": 30,
+         "accuracy": 1.0,
+         "control": false
+        },
+        "W2": {
+         "correct": 29,
+         "n": 30,
+         "accuracy": 0.9666666666666667,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-17T16-57-38-00-00_overtime-pay-2026Q4-public_MgpfPLeoeai2FoW4D3mC3u.eval",
+       "log_sha256": "560d2d65eb1ae2e55f3095d257682bcfb06b5853ecc3d118711fbf250fd7b657",
+       "run_id": "k6s7nqCKBmGRkT76pDWSMp",
+       "model": "openai-api/opencode/deepseek-v4.1-flash",
+       "fake": null
+      }
+     }
+    }
+   },
+   "public_private_gap": null
+  },
+  "flint-1.1@api@openrouter-free@max": {
+   "splits": {
+    "public": {
+     "score": 0.02368421052631579,
+     "control_pass": 0.75,
+     "n_control": 20,
+     "status": "ok",
+     "reason": null,
+     "family_scores": {
+      "annual_leave_days": 0.031578947368421054,
+      "overtime_pay": 0.015789473684210527
+     },
+     "families": {
+      "annual_leave_days": {
+       "n": 200,
+       "expected_n": 200,
+       "correct": 12,
+       "n_scored": 190,
+       "correct_scored": 6,
+       "accuracy": 0.031578947368421054,
+       "repeats": {
+        "n_runs": 1,
+        "accuracies": [
+         0.031578947368421054
+        ],
+        "mean": 0.031578947368421054,
+        "min": 0.031578947368421054,
+        "max": 0.031578947368421054,
+        "log_files": [
+         "2026-12-17T16-57-39-00-00_annual-leave-days-2026Q4-public_kbet99a2kmTkPat9iffR3c.eval"
+        ]
+       },
+       "n_control": 10,
+       "correct_control": 6,
+       "control_pass": 0.6,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "phrasing_consistency": {
+        "pairs": 19,
+        "consistent": 18,
+        "rate": 0.9473684210526315,
+        "both_correct": 0,
+        "both_wrong": 18,
+        "flipped": 1
+       },
+       "spec_mismatch": null,
+       "n_error": 0,
+       "by_branch": {
+        "B1": {
+         "correct": 0,
+         "n": 25,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "B2": {
+         "correct": 0,
+         "n": 25,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "B3": {
+         "correct": 3,
+         "n": 10,
+         "accuracy": 0.3,
+         "control": false
+        },
+        "S0": {
+         "correct": 6,
+         "n": 10,
+         "accuracy": 0.6,
+         "control": true
+        },
+        "S1": {
+         "correct": 1,
+         "n": 20,
+         "accuracy": 0.05,
+         "control": false
+        },
+        "S2": {
+         "correct": 0,
+         "n": 20,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "S3": {
+         "correct": 2,
+         "n": 20,
+         "accuracy": 0.1,
+         "control": false
+        },
+        "S4": {
+         "correct": 0,
+         "n": 20,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "S5": {
+         "correct": 0,
+         "n": 20,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "S6": {
+         "correct": 0,
+         "n": 20,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "S7": {
+         "correct": 0,
+         "n": 10,
+         "accuracy": 0.0,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-17T16-57-39-00-00_annual-leave-days-2026Q4-public_kbet99a2kmTkPat9iffR3c.eval",
+       "log_sha256": "2d0a686ee8f875281a4cc26b03cc514f404b67eb5f76b09deef362c5964ff84d",
+       "run_id": "7iDZm5mV49sQTn7eMbVgtM",
+       "model": "openai-api/openrouter/recursive/flint-v1.1:free",
+       "fake": null
+      },
+      "overtime_pay": {
+       "n": 200,
+       "expected_n": 200,
+       "correct": 12,
+       "n_scored": 190,
+       "correct_scored": 3,
+       "accuracy": 0.015789473684210527,
+       "repeats": {
+        "n_runs": 1,
+        "accuracies": [
+         0.015789473684210527
+        ],
+        "mean": 0.015789473684210527,
+        "min": 0.015789473684210527,
+        "max": 0.015789473684210527,
+        "log_files": [
+         "2026-12-17T21-06-04-00-00_overtime-pay-2026Q4-public_GSpNxiEjYqHJnDrzGewtNs.eval"
+        ]
+       },
+       "n_control": 10,
+       "correct_control": 9,
+       "control_pass": 0.9,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "phrasing_consistency": {
+        "pairs": 19,
+        "consistent": 19,
+        "rate": 1.0,
+        "both_correct": 0,
+        "both_wrong": 19,
+        "flipped": 0
+       },
+       "spec_mismatch": null,
+       "n_error": 0,
+       "by_branch": {
+        "H1": {
+         "correct": 1,
+         "n": 20,
+         "accuracy": 0.05,
+         "control": false
+        },
+        "H2": {
+         "correct": 0,
+         "n": 15,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "H3": {
+         "correct": 0,
+         "n": 15,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "R1": {
+         "correct": 0,
+         "n": 30,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "R2": {
+         "correct": 1,
+         "n": 30,
+         "accuracy": 0.03333333333333333,
+         "control": false
+        },
+        "R3": {
+         "correct": 0,
+         "n": 20,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "W0": {
+         "correct": 9,
+         "n": 10,
+         "accuracy": 0.9,
+         "control": true
+        },
+        "W1": {
+         "correct": 0,
+         "n": 30,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "W2": {
+         "correct": 1,
+         "n": 30,
+         "accuracy": 0.03333333333333333,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-17T21-06-04-00-00_overtime-pay-2026Q4-public_GSpNxiEjYqHJnDrzGewtNs.eval",
+       "log_sha256": "ce338625c9098cf6d4b43fe7365889fcfbbffb4d86ef4b638e8ea14974c42a17",
+       "run_id": "8UYVEih5LEYVZ85eBsTgLB",
+       "model": "openai-api/openrouter/recursive/flint-v1.1:free",
        "fake": null
       }
      }
