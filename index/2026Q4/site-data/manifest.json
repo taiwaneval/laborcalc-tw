@@ -7,7 +7,7 @@
   "laws.json": "8eb997ea71da1e5fd90a60f2758d33aec474c292b8493bb78a7acae425c208af",
   "sources.json": "39df39a4138d668f17b60908e6691f9b3194c7491f90560b8368c235219897ed",
   "families.json": "652b3f371ea388a561bb3feb53881afe032e60f514fae6b149748a2a2bc69e06",
-  "results.json": "276590e587760cb82a5c0130e5977a9436989524da29beddafa8fed4a88f9efe"
+  "results.json": "6334be9c0fca99c5d40ee5d15a87975990a538aecf75d4651eb3fa16f2a83c73"
  },
  "sources": {
   "bronze/N0030001/provenance.json": "f75f4eec06eb41b7656d82fc6ab990f830f1303208932f31ce42f22f05fbc164",
@@ -58,14 +58,16 @@
   "eval/logs/2026Q4/2026-12-17T16-57-38-00-00_overtime-pay-2026Q4-public_MgpfPLeoeai2FoW4D3mC3u.eval": "560d2d65eb1ae2e55f3095d257682bcfb06b5853ecc3d118711fbf250fd7b657",
   "eval/logs/2026Q4/2026-12-17T16-57-39-00-00_annual-leave-days-2026Q4-public_kbet99a2kmTkPat9iffR3c.eval": "2d0a686ee8f875281a4cc26b03cc514f404b67eb5f76b09deef362c5964ff84d",
   "eval/logs/2026Q4/2026-12-17T21-06-04-00-00_overtime-pay-2026Q4-public_GSpNxiEjYqHJnDrzGewtNs.eval": "ce338625c9098cf6d4b43fe7365889fcfbbffb4d86ef4b638e8ea14974c42a17",
-  "eval/scores/2026Q4/runs.json": "4345dfa468dc4660c53affebf24fed781e426337f0c8eacd95addd838624e073",
+  "eval/logs/2026Q4/2026-12-20T04-54-38-00-00_annual-leave-days-2026Q4-public_Ttgw92GfCGkb6y2hE4mgfk.eval": "c0f32dec5bb3e06570cb7294e9568cce3b3b398aead28da3617145c4dc4407f9",
+  "eval/logs/2026Q4/2026-12-20T21-31-15-00-00_overtime-pay-2026Q4-public_Uz8hmCBFWHTEWZuPQ68rky.eval": "61bf00478faa333694cdc8305a461c200bf40108ada5a838c65b8ba3967c5f81",
+  "eval/scores/2026Q4/runs.json": "bbc9130e04f99d9e53ef52aacde9daf6a7b6bc17af8f45494895287a85b59d39",
   "gold/releases/2026Q4/public/annual_leave_days.jsonl": "4eee1965da1cb50d9c6d81a449840a0460acd22633f6eff533e5b7cee124b389",
   "gold/releases/2026Q4/public/annual_leave_days.manifest.json": "b8563fb49e2c968904821b3b636dbbf15a33c23de617a942e1882b45d9ba89fc",
   "gold/releases/2026Q4/public/overtime_pay.jsonl": "f9b56f556727c2a06f1cb3ba486a2d3a2ff3d5c3752ba3c369d2e3890b36a748",
   "gold/releases/2026Q4/public/overtime_pay.manifest.json": "2f4a15f3c8243ee151ed4b27cb895f32e571d536c01556c2bb3cfa1a7547a377",
   "gold/releases/2026Q4/sealed/annual_leave_days.manifest.json": "63b37707549d48fbed7ba5a08ee8130d568fb1d0c7b4e4473e0fc5511bda038d",
   "gold/releases/2026Q4/sealed/overtime_pay.manifest.json": "95f2c57f3a5cccaf480bd1f58200424cf6f3e1a1bde9743a63642846b04c336d",
-  "index/2026Q4/index.json": "7b402b7cecb523fa94da130fb7b00d14d11869e40329b1510db2eaf99cd61b2a",
+  "index/2026Q4/index.json": "bc2483401278958e71bacd4f2aee69bfc97b9f37f3acf1170577fadab6ea50ab",
   "silver/families/annual_leave_days/ai_review.json": "264a776f1f4c61a20b6fe0d8da50d53341af947add438879f61f84342521d05d",
   "silver/families/annual_leave_days/reviews.yaml": "8a9b803989c4171e745febb31f22a63ff0a04f0b6139e0d9bb3ca400dfa0445a",
   "silver/families/annual_leave_days/rule.py": "ed6d1012e68c625a2a44906a5102cd41a0b0b91ae3b39b93c3ae7fc7aeead595",

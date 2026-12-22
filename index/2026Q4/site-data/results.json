@@ -3592,6 +3592,204 @@
    "public_private_gap": null
   },
   {
+   "target": "muse-glimmer-1.5@q4_k-gguf@colab-l4@max",
+   "model": "muse-glimmer-1.5",
+   "quantization": "q4_k-gguf",
+   "hardware": "colab-l4",
+   "answer_mode": "max",
+   "is_fake": false,
+   "splits": {
+    "public": {
+     "score": 0.21578947368421053,
+     "status": "ok",
+     "reason": null,
+     "control_pass": 0.9,
+     "n_control": 20,
+     "family_scores": {
+      "annual_leave_days": 0.2631578947368421,
+      "overtime_pay": 0.16842105263157894
+     },
+     "runs": [
+      {
+       "family": "annual_leave_days",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 58,
+       "n_scored": 190,
+       "correct_scored": 50,
+       "accuracy": 0.2631578947368421,
+       "n_control": 10,
+       "correct_control": 8,
+       "control_pass": 0.8,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "B1": {
+         "correct": 8,
+         "n": 25,
+         "accuracy": 0.32,
+         "control": false
+        },
+        "B2": {
+         "correct": 4,
+         "n": 25,
+         "accuracy": 0.16,
+         "control": false
+        },
+        "B3": {
+         "correct": 0,
+         "n": 10,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "S0": {
+         "correct": 8,
+         "n": 10,
+         "accuracy": 0.8,
+         "control": true
+        },
+        "S1": {
+         "correct": 5,
+         "n": 20,
+         "accuracy": 0.25,
+         "control": false
+        },
+        "S2": {
+         "correct": 8,
+         "n": 20,
+         "accuracy": 0.4,
+         "control": false
+        },
+        "S3": {
+         "correct": 5,
+         "n": 20,
+         "accuracy": 0.25,
+         "control": false
+        },
+        "S4": {
+         "correct": 9,
+         "n": 20,
+         "accuracy": 0.45,
+         "control": false
+        },
+        "S5": {
+         "correct": 4,
+         "n": 20,
+         "accuracy": 0.2,
+         "control": false
+        },
+        "S6": {
+         "correct": 1,
+         "n": 20,
+         "accuracy": 0.05,
+         "control": false
+        },
+        "S7": {
+         "correct": 6,
+         "n": 10,
+         "accuracy": 0.6,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-20T04-54-38-00-00_annual-leave-days-2026Q4-public_Ttgw92GfCGkb6y2hE4mgfk.eval",
+       "log_sha256": "c0f32dec5bb3e06570cb7294e9568cce3b3b398aead28da3617145c4dc4407f9",
+       "run_id": "noaFFQLmBgaEiNiS6v5FiE",
+       "model": "openai-api/llamacpp/muse-glimmer-1.5",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-20T04-54-38-00-00_annual-leave-days-2026Q4-public_Ttgw92GfCGkb6y2hE4mgfk.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-20T04:54:38+00:00",
+       "stale": false,
+       "stale_fields": []
+      },
+      {
+       "family": "overtime_pay",
+       "n": 200,
+       "expected_n": 200,
+       "correct": 42,
+       "n_scored": 190,
+       "correct_scored": 32,
+       "accuracy": 0.16842105263157894,
+       "n_control": 10,
+       "correct_control": 10,
+       "control_pass": 1.0,
+       "complete": true,
+       "tier": 1,
+       "answer_mode": "direct",
+       "by_branch": {
+        "H1": {
+         "correct": 3,
+         "n": 20,
+         "accuracy": 0.15,
+         "control": false
+        },
+        "H2": {
+         "correct": 0,
+         "n": 15,
+         "accuracy": 0.0,
+         "control": false
+        },
+        "H3": {
+         "correct": 4,
+         "n": 15,
+         "accuracy": 0.26666666666666666,
+         "control": false
+        },
+        "R1": {
+         "correct": 4,
+         "n": 30,
+         "accuracy": 0.13333333333333333,
+         "control": false
+        },
+        "R2": {
+         "correct": 4,
+         "n": 30,
+         "accuracy": 0.13333333333333333,
+         "control": false
+        },
+        "R3": {
+         "correct": 1,
+         "n": 20,
+         "accuracy": 0.05,
+         "control": false
+        },
+        "W0": {
+         "correct": 10,
+         "n": 10,
+         "accuracy": 1.0,
+         "control": true
+        },
+        "W1": {
+         "correct": 6,
+         "n": 30,
+         "accuracy": 0.2,
+         "control": false
+        },
+        "W2": {
+         "correct": 10,
+         "n": 30,
+         "accuracy": 0.3333333333333333,
+         "control": false
+        }
+       },
+       "log_file": "2026-12-20T21-31-15-00-00_overtime-pay-2026Q4-public_Uz8hmCBFWHTEWZuPQ68rky.eval",
+       "log_sha256": "61bf00478faa333694cdc8305a461c200bf40108ada5a838c65b8ba3967c5f81",
+       "run_id": "VuoJNPCXTRKABASGDrG3QQ",
+       "model": "openai-api/llamacpp/muse-glimmer-1.5",
+       "fake": null,
+       "log_path": "eval/logs/2026Q4/2026-12-20T21-31-15-00-00_overtime-pay-2026Q4-public_Uz8hmCBFWHTEWZuPQ68rky.eval",
+       "log_withheld": false,
+       "evaluated_at": "2026-12-20T21:31:15+00:00",
+       "stale": false,
+       "stale_fields": []
+      }
+     ]
+    }
+   },
+   "public_private_gap": null
+  },
+  {
    "target": "qwen3.8-27b@optiq4-mlx@mac-studio-applem1ultra@max",
    "model": "qwen3.8-27b",
    "quantization": "optiq4-mlx",
